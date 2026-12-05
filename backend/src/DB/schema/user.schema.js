@@ -1,0 +1,96 @@
+
+import mongoose from "mongoose";
+
+const userSchema = new mongoose.Schema(
+    {
+        firstName: {
+            type: String,
+            required: true,
+            trim: true,
+            minlength: 2,
+            maxlength: 50
+        },
+
+        lastName: {
+            type: String,
+            required: true,
+            trim: true,
+            minlength: 2,
+            maxlength: 50
+        },
+
+        email: {
+            type: String,
+            required: true,
+            unique: true,
+            lowercase: true,
+            trim: true
+        },
+
+        phone: {
+            type: String,
+            trim: true,
+            default: null
+        },
+
+        profilePicture: {
+            type: String,
+            default: null
+        },
+
+        password: {
+            type: String,
+            required: true,
+            minlength: 8,
+            select: false
+        },
+
+        // Email Verification
+        verifiedEmail: {
+            type: Boolean,
+            default: false
+        },
+
+        confirmEmailOTP: {
+            type: String,
+            select: false
+        },
+
+        confirmEmailOTPExpires: {
+            type: Date,
+            select: false
+        },
+
+        // Password Reset
+        resetPasswordOTP: {
+            type: String,
+            select: false
+        },
+
+        resetPasswordOTPExpires: {
+            type: Date,
+            select: false
+        },
+
+        // Authorization
+        role: {
+            type: String,
+            enum: ["customer", "admin", "restaurant"],
+            default: "customer"
+        },
+
+        // Account Status
+        status: {
+            type: String,
+            enum: ["active", "blocked"],
+            default: "active"
+        }
+    },
+    {
+        timestamps: true
+    }
+);
+
+const UserModel = mongoose.model("User", userSchema);
+
+export default UserModel;
