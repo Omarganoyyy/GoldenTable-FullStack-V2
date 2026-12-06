@@ -1,10 +1,22 @@
 import express from "express"
 import connectDB from './DB/DB.connection.js'
 import authController from './modules/auth/auth.controller.js'
+import userController from './modules/user/user.controller.js'
+
+import * as dotenv from "dotenv";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({
+    path: path.resolve(currentDirectory, "../config/.env.dev")
+});
+
 import cors from "cors"
 //============================================
+
 const app = express()
-const port = 3000
+const port = process.env.PORT || 5000
 
 export const bootstrap = async () => {
 
@@ -15,6 +27,7 @@ export const bootstrap = async () => {
     await connectDB()
 
     app.use("/auth", authController)
+    app.use("/user", userController)
 
     app.listen(port, () => {
         console.log(`Golden Table is listening on port ${port}`)

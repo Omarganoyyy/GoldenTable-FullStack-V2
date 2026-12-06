@@ -1,24 +1,36 @@
 import nodemailer from "nodemailer";
 import { verifyEmailTemplate } from "../template/email.template.js";
 
-// WEB_CLIENT_ID="942443388404-am9ioqqsbk0rv7n37go9j3e7o59jev1s.apps.googleusercontent.com"
-// APP_EMAIL="omarganoyyy@gmail.com"
-// APP_PASSWORD="cwgc ocai zdds wjon"
+let transporter;
 
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: "omarganoyyy@gmail.com",
-        pass: "cwgc ocai zdds wjon"
+const getTransporter = () => {
+    const appEmail = process.env.APP_EMAIL?.trim();
+    const appPassword = process.env.APP_PASSWORD?.replace(/\s+/g, "");
+
+    if (!appEmail || !appPassword) {
+        throw new Error("APP_EMAIL and APP_PASSWORD must be set in backend/config/.env.dev");
     }
-});
 
-export const sendEmail = async ( email, otp ) => {
+    if (!transporter) {
+        transporter = nodemailer.createTransport({
+            service: "gmail",
+            auth: {
+                user: appEmail,
+                pass: appPassword,
+            }
+        });
+    }
+
+    return { transporter, appEmail };
+};
+
+export const sendEmail = async (email, otp) => {
+    const { transporter, appEmail } = getTransporter();
 
     const info = await transporter.sendMail({
-        from: `"Golden Table" <omarganoyyy@gmail.com>`,
+        from: `"Golden Table" <${appEmail}>`,
         to: email,
-        subject : "Verify Your Email",
+        subject: "Verify Your Email",
         html: verifyEmailTemplate(otp)
     });
 

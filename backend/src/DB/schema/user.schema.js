@@ -1,6 +1,12 @@
 
 import mongoose from "mongoose";
 
+export const roleEnum = {
+    customer: "customer",
+    admin: "admin",
+    restaurant: "restaurant"
+};
+
 const userSchema = new mongoose.Schema(
     {
         firstName: {
