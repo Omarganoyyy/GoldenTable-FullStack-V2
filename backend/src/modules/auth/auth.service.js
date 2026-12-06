@@ -1,4 +1,3 @@
-
 import UserModel from '../../DB/schema/user.schema.js';
 import { sendEmail } from '../../utils/email/sendEmail.js';
 import { decrypt, encrypt } from '../../utils/security/encryption.security.js';

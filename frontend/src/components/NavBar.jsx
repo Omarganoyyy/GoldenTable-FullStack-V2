@@ -2,7 +2,7 @@ import { House, Search, User, Info } from "lucide-react";
 import "./NavBar.css";
 import { Link } from "react-router-dom";
 
-export function NavBar() {
+export function NavBar({ loginData }) {
 
   return (
     <div className="nav-bar">
@@ -27,9 +27,9 @@ export function NavBar() {
           </li>
 
           <li>
-            <button type="button" aria-label="User">
+            <Link type="button" to={loginData ? "/profile" : "/login"} aria-label="User">
               <User />
-            </button>
+            </Link>
           </li>
 
           <li>
