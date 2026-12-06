@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router-dom"; // Import Link for SPA navigation
+import { Link } from "react-router-dom";
 import axios from 'axios';
 
-export const LoginPage = ({loginData, setLoginData}) => {
-    
+export const LoginPage = ({ loginData, setLoginData }) => {
 
     const [errorMessage, setErrorMessage] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
@@ -12,10 +11,12 @@ export const LoginPage = ({loginData, setLoginData}) => {
 
     const handleFormData = (e) => {
         const { name, value } = e.target;
-        setLoginData((prev) => ({
-            ...prev,
-            [name]: value
-        }));
+        if (typeof setLoginData === "function") {
+            setLoginData((prev) => ({
+                ...prev,
+                [name]: value
+            }));
+        }
     };
 
     const handleSubmitForm = async (e) => {
@@ -28,17 +29,31 @@ export const LoginPage = ({loginData, setLoginData}) => {
         try {
             const response = await axios.post('http://localhost:3000/auth/login', loginData);
 
+            // 1. Extract message and credentials from response payload
             const msg = typeof response.data?.message === "string"
                 ? response.data.message
                 : "Login successful!";
+            
+            const credentials = response.data?.credentials;
+
+            // 2. Persist tokens in localStorage
+            if (credentials?.accessToken) {
+                localStorage.setItem("accessToken", credentials.accessToken);
+            }
+            if (credentials?.refreshToken) {
+                localStorage.setItem("refreshToken", credentials.refreshToken);
+            }
+
             setSuccessMessage(msg);
+            console.log("Login Success. Credentials received:", credentials);
 
-            console.log("Login Success:", response.data.user);
-
-            setLoginData({
-                email: "",
-                password: ""
-            });
+            // 3. Safely reset form input state
+            if (typeof setLoginData === "function") {
+                setLoginData({
+                    email: "",
+                    password: ""
+                });
+            }
 
         } catch (error) {
             const message =
@@ -67,7 +82,7 @@ export const LoginPage = ({loginData, setLoginData}) => {
                     type="email"
                     className="email-input"
                     name="email"
-                    value={loginData.email}
+                    value={loginData?.email || ""}
                     onChange={handleFormData}
                     required
                 />
@@ -79,7 +94,7 @@ export const LoginPage = ({loginData, setLoginData}) => {
                         type={showPassword ? "text" : "password"}
                         className="password-input"
                         name="password"
-                        value={loginData.password}
+                        value={loginData?.password || ""}
                         onChange={handleFormData}
                         required
                     />
