@@ -1,10 +1,10 @@
 import { Hero } from "../components/Hero"
 import { NavBar } from "../components/NavBar"
 
-export const HomePage = () => {
+export const HomePage = ({ loginData }) => {
     return (
         <>
-            <NavBar />
+            <NavBar loginData={loginData} />
             <Hero />
         </>
     )
