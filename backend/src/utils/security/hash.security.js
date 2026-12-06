@@ -1,7 +1,9 @@
 import bcrypt from "bcryptjs";
 
 export const generateHash = async (plainText) => {
-    const salt = await bcrypt.genSalt(12);
+    const saltRounds = Number(process.env.SALT);
+
+    const salt = await bcrypt.genSalt(saltRounds || 10);
     return await bcrypt.hash(plainText, salt);
 }
 

@@ -4,6 +4,7 @@ import { sendEmail } from '../../utils/email/sendEmail.js';
 import { decrypt, encrypt } from '../../utils/security/encryption.security.js';
 import { compareHash, generateHash } from '../../utils/security/hash.security.js';
 import { generateOTP } from '../../utils/security/otp.security.js';
+import { generateToken, logincredentials } from '../../utils/security/token.security.js';
 
 export const signup = async (req, res, next) => {
     try {
@@ -40,6 +41,8 @@ export const signup = async (req, res, next) => {
         });
 
         await sendEmail(normalizedEmail, rawOtp);
+
+        
 
         return res.status(201).json({
             message: "User created successfully. Check your email for confirmation"
@@ -78,19 +81,13 @@ export const login = async (req, res, next) => {
             return res.status(403).json({ message: "Your account has been blocked" });
         }
 
-        const decryptedPhone = decrypt(user.phone);
+        // const decryptedPhone = decrypt(user.phone);
+
+        const credentials = await logincredentials({ user });
 
         return res.status(200).json({
             message: "Login successful",
-            user: {
-                id: user._id,
-                firstName: user.firstName,
-                lastName: user.lastName,
-                email: user.email,
-                phone: decryptedPhone,
-                profilePicture: user.profilePicture,
-                role: user.role
-            }
+            credentials
         });
 
     } catch (error) {
