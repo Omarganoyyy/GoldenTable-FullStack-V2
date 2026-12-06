@@ -1,0 +1,234 @@
+body {
+  margin: 0;
+  padding: 0;
+  color: #e5e5e5;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  align-items: center;
+  justify-content: center;
+  height: 88vh;
+  padding: clamp(24px, 4vw, 60px);
+  box-sizing: border-box;
+  background-color: #0b0b0b;
+  scroll-margin-top: 80px;
+}
+
+.hero .left-side p,
+.hero .right-side p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: #e6ca97;
+  white-space: pre-line;
+  margin: 0;
+}
+
+.hero .left-side {
+  text-align: left;
+  padding-right: clamp(12px, 2vw, 24px);
+}
+
+.hero .right-side {
+  text-align: right;
+  padding-left: clamp(12px, 2vw, 24px);
+}
+
+.hero .right-side p {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* --- Central Showcase Content --- */
+.hero .center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 3vw, 40px);
+  width: 100%;
+}
+
+/* --- Center Table Presentation & Lighting Float --- */
+.hero .table {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.hero .table img {
+  max-width: min(85%, 430px);
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.6));
+  will-change: transform;
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Subtle luxury backdrop spotlight glow */
+.hero .table::before {
+  content: '';
+  position: absolute;
+  width: min(300px, 80%);
+  height: 100px;
+  bottom: -10px;
+  background: radial-gradient(ellipse, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* --- Premium CTA Buttons --- */
+.hero .center .buttons {
+  display: flex;
+  gap: 16px;
+  z-index: 10;
+  width: auto;
+}
+
+.hero .center .buttons a {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  padding: 12px 28px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: 2px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Main Premium Action Button (Gold Filled) */
+.hero .center .buttons a:first-child {
+  background-color: #d4af37;
+  color: #120306;
+  font-weight: 500;
+}
+
+.hero .center .buttons a:first-child:hover {
+  background-color: #e6ca97;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Secondary Button (Minimalist Transparent) */
+.hero .center .buttons a:last-child {
+  background: transparent;
+  color: #e5e5e5;
+  border: 1px solid rgba(229, 229, 229, 0.4);
+}
+
+.hero .center .buttons a:last-child:hover {
+  border-color: #d4af37;
+  color: #d4af37;
+  transform: translateY(-2px);
+}
+
+.hero .center .buttons a:active {
+  transform: translateY(0);
+}
+
+/* --- Gentle Hover/Floating Animation --- */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Disable float animation for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .hero .table img {
+    animation: none;
+  }
+}
+
+/* --- Tablet & Medium Viewport Stacking --- */
+@media (max-width: 968px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: clamp(24px, 4vw, 36px);
+    padding: 40px 24px;
+    text-align: center;
+    min-height: auto;
+  }
+
+  .hero .left-side {
+    order: 1;
+    text-align: center;
+    padding: 0;
+  }
+
+  .hero .center {
+    order: 2;
+  }
+
+  .hero .right-side {
+    order: 3;
+    text-align: center;
+    padding: 0;
+  }
+
+  .hero .left-side p,
+  .hero .right-side p {
+    font-size: clamp(1.4rem, 4vw, 1.8rem);
+    text-align: center;
+  }
+
+  .hero .right-side p {
+    justify-content: center;
+  }
+}
+
+/* --- Mobile Viewport Optimizations --- */
+@media (max-width: 520px) {
+  .hero {
+    gap: 24px;
+    padding: 28px 16px 40px;
+  }
+
+  .hero .left-side p,
+  .hero .right-side p {
+    font-size: clamp(1.3rem, 6.5vw, 1.6rem);
+    line-height: 1.4;
+  }
+
+  .hero .center {
+    gap: 24px;
+  }
+
+  .hero .center .buttons {
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero .center .buttons a {
+    width: 100%;
+    min-height: 48px;
+    /* Standard mobile touch target height */
+    padding: 12px 16px;
+  }
+
+  .hero .table img {
+    max-width: min(85vw, 320px);
+  }
+}
