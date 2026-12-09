@@ -1,124 +1,76 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import axios from 'axios';
+import { useState } from "react"
+import axios from 'axios'
+import { useNavigate } from "react-router-dom"
 
-export const LoginPage = ({ loginData, setLoginData }) => {
+export const LoginPage = () => {
+    const [loginData, setLoginData] = useState({
+        email: "",
+        password: ""
+    })
 
-    const [errorMessage, setErrorMessage] = useState("");
-    const [successMessage, setSuccessMessage] = useState("");
-    const [loading, setLoading] = useState(false);
-    const [showPassword, setShowPassword] = useState(false);
+    const navigate = useNavigate()
 
-    const handleFormData = (e) => {
-        const { name, value } = e.target;
-        if (typeof setLoginData === "function") {
-            setLoginData((prev) => ({
-                ...prev,
-                [name]: value
-            }));
-        }
-    };
+    const handleLoginData = (e) => {
+        const { name, value } = e.target
 
-    const handleSubmitForm = async (e) => {
-        e.preventDefault();
+        setLoginData((prev) => ({
+            ...prev,
+            [name]: value
+        }))
+    }
 
-        setErrorMessage("");
-        setSuccessMessage("");
-        setLoading(true);
-
+    const handleSubmit = async (e) => {
+        e.preventDefault()
         try {
-            const response = await axios.post('http://localhost:3000/auth/login', loginData);
-
-            // 1. Extract message and credentials from response payload
-            const msg = typeof response.data?.message === "string"
-                ? response.data.message
-                : "Login successful!";
+            const response = await axios.post("http://localhost:3000/auth/login", loginData)
             
-            const credentials = response.data?.credentials;
+            localStorage.setItem("accessToken", response.data.credentials.accessToken)
+            localStorage.setItem("refreshToken", response.data.credentials.refreshToken)
 
-            // 2. Persist tokens in localStorage
-            if (credentials?.accessToken) {
-                localStorage.setItem("accessToken", credentials.accessToken);
-            }
-            if (credentials?.refreshToken) {
-                localStorage.setItem("refreshToken", credentials.refreshToken);
-            }
+            console.log(response.data.message)
 
-            setSuccessMessage(msg);
-            console.log("Login Success. Credentials received:", credentials);
+            setLoginData({
+                email: "",
+                password: ""
+            })
 
-            // 3. Safely reset form input state
-            if (typeof setLoginData === "function") {
-                setLoginData({
-                    email: "",
-                    password: ""
-                });
-            }
+            navigate("/")
 
         } catch (error) {
-            const message =
-                error.response?.data?.message ||
-                error.message ||
-                "An unexpected error occurred.";
-
-            setErrorMessage(message);
-        } finally {
-            setLoading(false);
+            console.log(error.response?.data?.message)
         }
-    };
+    }
+
+    console.log(loginData)
 
     return (
-        <form className="login-container" onSubmit={handleSubmitForm}>
-
+        <form onSubmit={handleSubmit} className="login-container">
             <p className="login-title">Welcome Back!</p>
-
-            {errorMessage && <p className="error-text" style={{ color: "red" }}>{errorMessage}</p>}
-            {successMessage && <p className="success-text" style={{ color: "green" }}>{successMessage}</p>}
 
             <div className="login-inputs">
                 <label htmlFor="email-input">Email</label>
                 <input
-                    id="email-input"
-                    type="email"
                     className="email-input"
-                    name="email"
-                    value={loginData?.email || ""}
-                    onChange={handleFormData}
+                    type="email"
                     required
-                />
+                    name="email"
+                    value={loginData.email}
+                    onChange={handleLoginData}
+                ></input>
 
                 <label htmlFor="password-input">Password</label>
-                <div className="password-wrapper" style={{ position: "relative" }}>
-                    <input
-                        id="password-input"
-                        type={showPassword ? "text" : "password"}
-                        className="password-input"
-                        name="password"
-                        value={loginData?.password || ""}
-                        onChange={handleFormData}
-                        required
-                    />
+                <input
+                    className="password-input"
+                    type="password"
+                    required
+                    name="password"
+                    value={loginData.password}
+                    onChange={handleLoginData}
 
-                    <button
-                        type="button"
-                        className="show-auth"
-                        onClick={() => setShowPassword((prev) => !prev)}
-                        aria-label={showPassword ? "Hide password" : "Show password"}
-                    >
-                        {showPassword ? "Hide" : "Show"}
-                    </button>
-                </div>
+                ></input>
             </div>
 
-            <button type="submit" disabled={loading} className="login-button">
-                {loading ? "Logging in..." : "Login"}
-            </button>
-
-            {/* Signup Navigation Link */}
-            <p className="auth-redirect-text" style={{ marginTop: "15px", textAlign: "center" }}>
-                Don't have an account? <Link to="/signup" className="auth-link">Sign up here</Link>
-            </p>
-
+            <button type="submit">Login</button>
         </form>
-    );
-};
+    )
+}

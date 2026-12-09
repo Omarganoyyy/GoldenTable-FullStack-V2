@@ -2,16 +2,16 @@ import { House, Search, User, Info } from "lucide-react";
 import "./NavBar.css";
 import { Link } from "react-router-dom";
 
-export function NavBar({ loginData }) {
+export function NavBar() {
 
   return (
     <div className="nav-bar">
       <div className="left-side">
-        <Link to={'/'}><img src={"../../public/logo-png.PNG"} alt="Logo" /></Link>
+        <Link to={'/'}><img src="/logo-png.PNG" alt="Logo" /></Link>
       </div>
 
       <div className="center">
-        <Link to={'/'}><img src={'../../public/text-png.png'} alt="Logo Text" /></Link>
+        <Link to={'/'}><img src="/text-png.png" alt="Logo Text" /></Link>
       </div>
 
       <div className="right-side">
@@ -27,7 +27,7 @@ export function NavBar({ loginData }) {
           </li>
 
           <li>
-            <Link type="button" to={loginData ? "/profile" : "/login"} aria-label="User">
+            <Link to="/profile" aria-label="Profile">
               <User />
             </Link>
           </li>
