@@ -27,7 +27,7 @@ export function Hero() {
 
 
                 <div className="table">
-                    <img src={'../../public/table-png.png'} alt="Table" />
+                    <img src="/table-png.png" alt="Table" />
                 </div>
 
             </div>

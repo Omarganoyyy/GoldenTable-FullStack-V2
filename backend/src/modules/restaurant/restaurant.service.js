@@ -1,4 +1,4 @@
-import { RestaurantModel } from "../../DB/schema/restaurant.schema";
+import { RestaurantModel } from "../../DB/schema/restaurant.schema.js";
 
 const escapeRegex = (value) =>
     value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -123,8 +123,6 @@ export const restaurants = async (req, res, next) => {
     }
 };
 
-
-// GET FEATURED RESTAURANTS
 export const featuredRestaurants = async (req, res, next) => {
     try {
         const featured = await RestaurantModel.find({
@@ -142,8 +140,6 @@ export const featuredRestaurants = async (req, res, next) => {
     }
 };
 
-
-// GET RESTAURANT BY SLUG
 export const restaurant = async (req, res, next) => {
     try {
         const { slug } = req.params;
@@ -169,8 +165,6 @@ export const restaurant = async (req, res, next) => {
     }
 };
 
-
-// ADD RESTAURANT
 export const addRestaurant = async (req, res, next) => {
     try {
         const { name, description, location, vibe } = req.body;
@@ -219,8 +213,6 @@ export const addRestaurant = async (req, res, next) => {
     }
 };
 
-
-// UPDATE RESTAURANT
 export const updateRestaurant = async (req, res, next) => {
     try {
         const { restaurantId } = req.params;
@@ -294,8 +286,6 @@ export const updateRestaurant = async (req, res, next) => {
     }
 };
 
-
-// SOFT DELETE RESTAURANT
 export const softDeleteRestaurant = async (req, res, next) => {
     try {
         const { restaurantId } = req.params;
@@ -330,8 +320,6 @@ export const softDeleteRestaurant = async (req, res, next) => {
     }
 };
 
-
-// RESTORE RESTAURANT
 export const restoreRestaurant = async (req, res, next) => {
     try {
         const { restaurantId } = req.params;
@@ -366,8 +354,6 @@ export const restoreRestaurant = async (req, res, next) => {
     }
 };
 
-
-// GET DELETED RESTAURANTS
 export const deletedRestaurants = async (req, res, next) => {
     try {
         const restaurants = await RestaurantModel.find({
@@ -384,8 +370,6 @@ export const deletedRestaurants = async (req, res, next) => {
     }
 };
 
-
-// HARD DELETE RESTAURANT
 export const hardDeleteRestaurant = async (req, res, next) => {
     try {
         const { restaurantId } = req.params;
