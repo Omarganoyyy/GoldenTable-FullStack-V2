@@ -51,6 +51,7 @@ const userSchema = new mongoose.Schema(
             select: false
         },
 
+
         // Email Verification
         verifiedEmail: {
             type: Boolean,
@@ -77,6 +78,9 @@ const userSchema = new mongoose.Schema(
             select: false
         },
 
+        oldPasswords: [String],
+
+        // Authorization
         role: {
             type: String,
             enum: ["customer", "admin", "restaurant"],
@@ -94,7 +98,19 @@ const userSchema = new mongoose.Schema(
                 type: mongoose.Schema.Types.ObjectId,
                 ref: "Restaurant"
             }
-        ]
+        ],
+        
+        blockedBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+        },
+        blockedAt: Date,
+        restoredAt: Date,
+        restoredBy: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+        },
+        changeCredentialsTime: Date,
     },
     {
         timestamps: true

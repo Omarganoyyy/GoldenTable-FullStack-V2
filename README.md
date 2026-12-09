@@ -72,27 +72,27 @@
 
 `|---|---|---|---|`
 
-``| POST | `/auth/register` | public | Create account (name, email, password) |``
+``| POST | `/auth/register` | public | Create account (name, email, password) |`` ✅
 
-``| POST | `/auth/login` | public | Verify password, return access token (+ refresh cookie) |``
+``| POST | `/auth/login` | public | Verify password, return access token (+ refresh cookie) |``✅
 
-``| POST | `/auth/logout` | user | Clear refresh token/cookie |``
+``| POST | `/auth/logout` | user | Clear refresh token/cookie |``✅
 
-``| POST | `/auth/refresh` | cookie | Issue a new access token |``
+``| POST | `/auth/refresh` | cookie | Issue a new access token |``✅
 
-``| GET | `/auth/me` | user | Current user from token |``
+``| GET | `/auth/me` | user | Current user from token |``✅
 
-``| POST | `/auth/forgot-password` | public | Send reset link/code |``
+``| POST | `/auth/forgot-password` | public | Send reset link/code |``✅
 
-``| POST | `/auth/reset-password` | public | Set new password with valid reset token |``
+``| POST | `/auth/reset-password` | public | Set new password with valid reset token |``✅
 
-``| POST | `/auth/verify-email` | public | Confirm email (optional, can defer) |``
+``| POST | `/auth/verify-email` | public | Confirm email (optional, can defer) |``✅
 
-``| PATCH | `/users/me` | user | Update name, avatar, phone |``
+``| PATCH | `/users/me` | user | Update name, avatar, phone |``✅
 
-``| PATCH | `/users/me/password` | user | Change password (requires current password) |``
+``| PATCH | `/users/me/password` | user | Change password (requires current password) |``✅
 
-``| DELETE | `/users/me` | user | Delete account |``
+``| DELETE | `/users/me` | user | Delete account |``✅
 
 
 

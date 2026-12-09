@@ -1,5 +1,7 @@
 import jwt from "jsonwebtoken";
+import { nanoid } from "nanoid";
 import UserModel, { roleEnum } from "../../DB/schema/user.schema.js";
+import TokenModel from "../../DB/schema/token.schema.js";
 
 
 export const tokenTypeEnum = {
@@ -9,6 +11,10 @@ export const tokenTypeEnum = {
 const signatureLevelEnum = {
     bearer: "Bearer",
     system: "System"
+}
+export const logoutEnum = {
+    signoutFromAll: "signoutFromAll",
+    signoutFromCurrentDevice: "signoutFromCurrentDevice"
 }
 
 export const generateToken = ({
@@ -44,7 +50,7 @@ export const getSignatureLevel = async ({ signatureLevel = signatureLevelEnum.be
     return signatures;
 }
 
-export const decodedToken = async ({ next, authorization = "", tokenType = tokenTypeEnum.access } = {}) => {
+export const decodedToken = async ({ res, req, next, authorization = "", tokenType = tokenTypeEnum.access } = {}) => {
     const [bearer, token] = authorization?.split(" ") || [];
     if (!token || !bearer) {
         return next({ status: 401, message: "missing token parts" });
@@ -57,24 +63,38 @@ export const decodedToken = async ({ next, authorization = "", tokenType = token
         secret: tokenType === tokenTypeEnum.access ? signatures.accessSignature : signatures.refreshSignature
     });
 
+    if (decoded.jti && await TokenModel.findOne({ jti: decoded.jti })) {
+        return next({ status: 401, message: "Invalid login credentials" });
+    }
+
     const user = await UserModel.findById(decoded.id);
     if (!user) {
         return next({ status: 401, message: "user not found" });
     }
 
-    return user;
-}
+    if (user.changeCredentialsTime?.getTime() > decoded.iat * 1000) {
+        return res.status(401).json({ message: "Invalid login credentials. Please sign in again." });
+    }
 
+    return { user, decoded };
+}
 
 export const logincredentials = async ({ user } = {}) => {
 
     let signatures = await getSignatureLevel({ signatureLevel: user.role != roleEnum.customer ? signatureLevelEnum.system : signatureLevelEnum.bearer });
 
-    const accessToken = await generateToken({ payload: { id: user._id }, secret: signatures.accessSignature });
+    const jwtid = nanoid();
+
+    const accessToken = await generateToken({
+        payload: { id: user._id },
+        secret: signatures.accessSignature,
+        options: { jwtid, expiresIn: Number(process.env.ACCESS_TOKEN_EXPIRES_IN) }
+    });
+
     const refreshToken = await generateToken({
         payload: { id: user._id },
         secret: signatures.refreshSignature,
-        options: { expiresIn: Number(process.env.REFRESH_TOKEN_EXPIRES_IN) }
+        options: { jwtid, expiresIn: Number(process.env.REFRESH_TOKEN_EXPIRES_IN) }
     });
 
 

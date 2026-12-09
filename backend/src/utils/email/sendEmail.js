@@ -1,5 +1,5 @@
 import nodemailer from "nodemailer";
-import { verifyEmailTemplate } from "../template/email.template.js";
+import { forgotPasswordTemplate, verifyEmailTemplate } from "../template/email.template.js";
 
 let transporter;
 
@@ -32,6 +32,19 @@ export const sendEmail = async (email, otp) => {
         to: email,
         subject: "Verify Your Email",
         html: verifyEmailTemplate(otp)
+    });
+
+    return info;
+};
+
+export const sendForgotPasswordEmail = async (email, otp) => {
+    const { transporter, appEmail } = getTransporter();
+
+    const info = await transporter.sendMail({
+        from: `"Golden Table" <${appEmail}>`,
+        to: email,
+        subject: "Reset Your Password",
+        html: forgotPasswordTemplate(otp)
     });
 
     return info;
