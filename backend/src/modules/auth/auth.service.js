@@ -1,9 +1,9 @@
 import UserModel from '../../DB/schema/user.schema.js';
 import { sendEmail } from '../../utils/email/sendEmail.js';
-import { decrypt, encrypt } from '../../utils/security/encryption.security.js';
+import { encrypt } from '../../utils/security/encryption.security.js';
 import { compareHash, generateHash } from '../../utils/security/hash.security.js';
 import { generateOTP } from '../../utils/security/otp.security.js';
-import { generateToken, logincredentials } from '../../utils/security/token.security.js';
+import { logincredentials } from '../../utils/security/token.security.js';
 
 export const signup = async (req, res, next) => {
     try {
@@ -41,7 +41,7 @@ export const signup = async (req, res, next) => {
 
         await sendEmail(normalizedEmail, rawOtp);
 
-        
+
 
         return res.status(201).json({
             message: "User created successfully. Check your email for confirmation"

@@ -67,7 +67,6 @@ const userSchema = new mongoose.Schema(
             select: false
         },
 
-        // Password Reset
         resetPasswordOTP: {
             type: String,
             select: false
@@ -78,19 +77,24 @@ const userSchema = new mongoose.Schema(
             select: false
         },
 
-        // Authorization
         role: {
             type: String,
             enum: ["customer", "admin", "restaurant"],
             default: "customer"
         },
 
-        // Account Status
         status: {
             type: String,
             enum: ["active", "blocked"],
             default: "active"
-        }
+        },
+
+        favoriteRestaurants: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "Restaurant"
+            }
+        ]
     },
     {
         timestamps: true

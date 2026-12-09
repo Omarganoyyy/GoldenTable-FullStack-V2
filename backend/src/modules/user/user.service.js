@@ -15,3 +15,16 @@ export const profile = async (req, res, next) => {
         return next(error);
     }
 };
+
+export const toggleFavorite = (req,res,next) => {
+
+    const {restaurantId} =  req.params
+
+    if(!restaurantId)
+    {
+        return res.status(404).json({message:"Restaurant not found"})
+    }
+
+    if()
+
+}
