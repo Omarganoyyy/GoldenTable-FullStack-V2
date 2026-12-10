@@ -19,17 +19,6 @@ export const profile = async (req, res, next) => {
     }
 };
 
-export const toggleFavorite = (req,res,next) => {
-
-    const {restaurantId} =  req.params
-
-    if(!restaurantId)
-    {
-        return res.status(404).json({message:"Restaurant not found"})
-    }
-
-    
-}
 export const changePassword = async (req, res, next) => {
     try {
         const { oldPassword, password } = req.body;
@@ -233,3 +222,57 @@ export const deleteAccount = async (req, res, next) => {
         return next(error);
     }
 };
+
+export const toggleFavorite = async (req, res, next) => {
+    try {
+        const { restaurantId } = req.params
+        const user = req.user
+
+        if (!restaurantId) {
+            return res.status(400).json({ message: "Restaurant ID is required" })
+        }
+
+        const isFavourite = user.favoriteRestaurants.some(
+            (restaurant) => restaurant.toString() === restaurantId
+        )
+
+        if (isFavourite) {
+            user.favoriteRestaurants.pull(restaurantId)
+        }
+        else {
+            user.favoriteRestaurants.push(restaurantId)
+        }
+
+        await user.save()
+
+        return res.status(200).json({ message: isFavourite ? "Restaurant removed from favorites" : "Restaurant added to favorites", isFavourite: !isFavourite })
+
+    } catch (error) {
+        return next(error)
+    }
+}
+
+export const favourites = async (req, res, next) => {
+
+    try {
+        const user = req.user._id
+
+        if (!user) {
+            return res.status(404).json({ message: "User not found" })
+        }
+
+        const favourites = await UserModel.findById(user).populate("favoriteRestaurants")
+
+        if (!favourites.favoriteRestaurants.length) {
+            return res.status(404).json({ message: "No favourites yet" })
+        }
+
+        return res.status(200).json({
+            message: "favourites retrieved successfully",
+            favourites
+        })
+
+    } catch (error) {
+        return next(error)
+    }
+}

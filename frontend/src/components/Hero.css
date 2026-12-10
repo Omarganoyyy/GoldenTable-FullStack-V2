@@ -1,151 +1,181 @@
-body {
-  margin: 0;
-  padding: 0;
-  color: #e5e5e5;
-  font-family: 'Montserrat', sans-serif;
-  overflow-x: hidden;
-}
-
 .hero {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1.5fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
   align-items: center;
-  justify-content: center;
-  height: 88vh;
-  padding: clamp(24px, 4vw, 60px);
+  gap: clamp(20px, 3vw, 48px);
+
+  height: 80vh;
+  padding: clamp(32px, 5vw, 72px) clamp(20px, 4vw, 64px);
+
   box-sizing: border-box;
-  background-color: #0b0b0b;
+  background-color: var(--gt-black);
+  color: var(--gt-text);
+
   scroll-margin-top: 80px;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-.hero .left-side p,
-.hero .right-side p {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(1.6rem, 2.2vw, 2.2rem);
-  font-weight: 300;
-  line-height: 1.5;
-  color: #e6ca97;
-  white-space: pre-line;
-  margin: 0;
-}
-
+/* Editorial Side Copy */
 .hero .left-side {
   text-align: left;
-  padding-right: clamp(12px, 2vw, 24px);
+  padding-right: clamp(8px, 2vw, 24px);
 }
 
 .hero .right-side {
   text-align: right;
-  padding-left: clamp(12px, 2vw, 24px);
+  padding-left: clamp(8px, 2vw, 24px);
 }
 
+.hero .left-side p,
 .hero .right-side p {
-  display: flex;
-  justify-content: flex-end;
+  font-family: var(--gt-font-serif);
+  font-size: clamp(1.5rem, 2.2vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--gt-champagne);
+  white-space: pre-line;
+  margin: 0;
 }
 
-/* --- Central Showcase Content --- */
+/* Central Showcase */
 .hero .center {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(24px, 3vw, 40px);
+  gap: clamp(24px, 3.5vw, 44px);
   width: 100%;
+  min-width: 0;
 }
 
-/* --- Center Table Presentation & Lighting Float --- */
+/* Table Image */
 .hero .table {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
+  min-width: 0;
 }
 
-.hero .table img {
-  max-width: min(85%, 430px);
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.6));
-  will-change: transform;
-  animation: float 6s ease-in-out infinite;
-}
-
-/* Subtle luxury backdrop spotlight glow */
 .hero .table::before {
-  content: '';
+  content: "";
   position: absolute;
-  width: min(300px, 80%);
-  height: 100px;
-  bottom: -10px;
-  background: radial-gradient(ellipse, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
-  z-index: -1;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%);
+  width: min(320px, 85%);
+  height: 110px;
+
+  background: radial-gradient(ellipse at center,
+      rgba(212, 175, 55, 0.24) 0%,
+      rgba(212, 175, 55, 0.06) 45%,
+      transparent 75%);
+
+  filter: blur(8px);
+  z-index: 0;
   pointer-events: none;
 }
 
-/* --- Premium CTA Buttons --- */
+.hero .table img {
+  position: relative;
+  z-index: 1;
+
+  display: block;
+  width: 100%;
+  max-width: 430px;
+  height: auto;
+
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.75));
+
+  animation: float 6s ease-in-out infinite;
+}
+
+/* CTA Buttons */
 .hero .center .buttons {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
-  z-index: 10;
-  width: auto;
+  width: 100%;
+  max-width: 440px;
+  z-index: 2;
 }
 
 .hero .center .buttons a {
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  letter-spacing: 2px;
-  padding: 12px 28px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border-radius: 2px;
-  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
-}
 
-/* Main Premium Action Button (Gold Filled) */
-.hero .center .buttons a:first-child {
-  background-color: #d4af37;
-  color: #120306;
+  min-height: 46px;
+  padding: 12px 20px;
+
+  box-sizing: border-box;
+  border-radius: 2px;
+
+  font-family: var(--gt-font-sans);
+  font-size: 0.8rem;
   font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
-.hero .center .buttons a:first-child:hover {
-  background-color: #e6ca97;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
-}
-
-/* Secondary Button (Minimalist Transparent) */
-.hero .center .buttons a:last-child {
-  background: transparent;
-  color: #e5e5e5;
-  border: 1px solid rgba(229, 229, 229, 0.4);
-}
-
-.hero .center .buttons a:last-child:hover {
-  border-color: #d4af37;
-  color: #d4af37;
-  transform: translateY(-2px);
+.hero .center .buttons a:focus-visible {
+  outline: none;
+  box-shadow: var(--gt-focus-ring);
 }
 
 .hero .center .buttons a:active {
   transform: translateY(0);
 }
 
-/* --- Gentle Hover/Floating Animation --- */
+/* Primary Button */
+.hero .center .buttons a:first-child {
+  background: var(--gt-gold-gradient);
+  color: var(--gt-on-gold);
+  border: 1px solid transparent;
+}
+
+.hero .center .buttons a:first-child:hover {
+  background-color: var(--gt-gold-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* Secondary Button */
+.hero .center .buttons a:last-child {
+  background: transparent;
+  color: var(--gt-text);
+  border: 1px solid var(--gt-line-strong);
+}
+
+.hero .center .buttons a:last-child:hover {
+  border-color: var(--gt-gold);
+  color: var(--gt-gold);
+  transform: translateY(-2px);
+}
+
+/* Floating Animation */
 @keyframes float {
 
   0%,
   100% {
-    transform: translateY(0px);
+    transform: translateY(0);
   }
 
   50% {
@@ -153,22 +183,25 @@ body {
   }
 }
 
-/* Disable float animation for users who prefer reduced motion */
+/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .hero .table img {
     animation: none;
   }
+
+  .hero .center .buttons a {
+    transition: none;
+  }
 }
 
-/* --- Tablet & Medium Viewport Stacking --- */
+/* Tablet */
 @media (max-width: 968px) {
   .hero {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto auto auto;
-    gap: clamp(24px, 4vw, 36px);
-    padding: 40px 24px;
-    text-align: center;
+    grid-template-columns: minmax(0, 1fr);
     min-height: auto;
+    padding: 48px 24px;
+    gap: 28px;
+    text-align: center;
   }
 
   .hero .left-side {
@@ -189,46 +222,40 @@ body {
 
   .hero .left-side p,
   .hero .right-side p {
-    font-size: clamp(1.4rem, 4vw, 1.8rem);
-    text-align: center;
+    font-size: clamp(1.4rem, 4vw, 1.85rem);
   }
 
-  .hero .right-side p {
-    justify-content: center;
+  .hero .table img {
+    max-width: min(85%, 430px);
   }
 }
 
-/* --- Mobile Viewport Optimizations --- */
+/* Mobile */
 @media (max-width: 520px) {
   .hero {
+    padding: 32px 16px 48px;
     gap: 24px;
-    padding: 28px 16px 40px;
   }
 
   .hero .left-side p,
   .hero .right-side p {
-    font-size: clamp(1.3rem, 6.5vw, 1.6rem);
+    font-size: clamp(1.25rem, 6vw, 1.55rem);
     line-height: 1.4;
   }
 
-  .hero .center {
-    gap: 24px;
+  .hero .table img {
+    max-width: min(85vw, 310px);
   }
 
   .hero .center .buttons {
-    width: 100%;
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 100%;
     gap: 12px;
   }
 
   .hero .center .buttons a {
     width: 100%;
     min-height: 48px;
-    /* Standard mobile touch target height */
     padding: 12px 16px;
-  }
-
-  .hero .table img {
-    max-width: min(85vw, 320px);
   }
 }

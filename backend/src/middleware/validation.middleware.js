@@ -1,6 +1,6 @@
 import joi from "joi";
 
-export const generalFields={
+export const generalFields = {
     firstName: joi.string().min(2).max(20).messages({
         "string.min": "First name must be at least 2 characters long",
         "string.max": "First name must be at most 20 characters long",
@@ -11,7 +11,7 @@ export const generalFields={
         "string.max": "Last name must be at most 20 characters long",
         "string.required": "Last name is required"
     }),
-    email: joi.string().email({ minDomainSegments: 2, maxDomainSegments: 3 ,tlds: { allow: ['com', 'net', 'org'] }}),
+    email: joi.string().email({ minDomainSegments: 2, maxDomainSegments: 3, tlds: { allow: ['com', 'net', 'org'] } }),
     password: joi.string().pattern(new RegExp(/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{8,}$/)).messages({
         "string.pattern.base": "Password must be at least 8 characters long, contain at least one uppercase letter, one lowercase letter, one number and one special character",
     }),
@@ -25,6 +25,11 @@ export const generalFields={
         "string.length": "OTP must be 6 digits long",
         "string.pattern.base": "OTP must be a number",
     }),
+    toggleFavorite: joi.string().hex().length(24).required().messages({
+        "string.hex": "Invalid restaurant ID",
+        "string.length": "Restaurant ID must be 24 characters long",
+        "any.required": "Restaurant ID is required"
+    })
 }
 
 export const validation = (schema) => {

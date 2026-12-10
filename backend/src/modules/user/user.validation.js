@@ -23,3 +23,9 @@ export const logout = {
         flag: Joi.string().valid(...Object.values(logoutEnum)).default(logoutEnum.signoutFromCurrentDevice)
     }).required().options({ allowUnknown: false })
 }
+
+export const toggleFavorite = {
+    params: Joi.object({
+        restaurantId: generalFields.toggleFavorite
+    })
+}
