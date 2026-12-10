@@ -1,6 +1,7 @@
+import { RestaurantCard } from "../components/RestaurantCard";
 import "./FeaturedRestaurants.css";
 
-export const FeaturedRestaurants = () => {
+export const FeaturedRestaurants = ({ sectionRef }) => {
   const featuredRestaurants = [
     {
       id: 1,
@@ -37,29 +38,16 @@ export const FeaturedRestaurants = () => {
   ];
 
   return (
-    <div className="featured-restaurants-page">
+    <div className="featured-restaurants-page" ref={sectionRef}>
       <p className="featured-restaurants-title">Featured Restaurants</p>
 
       <div className="featured-restaurants-container">
         {featuredRestaurants.map((restaurant) => (
-          <div key={restaurant.id} className="restaurant-card">
-            <div className="restaurant-header">
-              <img src={restaurant.image} alt={restaurant.name} />
-            </div>
-
-            <div className="restaurant-card-details">
-              <p className="restaurant-card-name">{restaurant.name}</p>
-              <p className="restaurant-card-location">{restaurant.location}</p>
-              <p className="restaurant-card-vibe">{restaurant.vibe}</p>
-              <p className="restaurant-card-rating">★ {restaurant.rating}</p>
-            </div>
-
-            <div className="restaurant-card-button">
-              <button type="button">Reserve</button>
-            </div>
-          </div>
+          <RestaurantCard restaurant={restaurant} />
         ))}
       </div>
-    </div>
+
+      <p className="featured-restaurants-footer">Discover Cairo’s most sought-after dining rooms, handpicked for unforgettable ambiance and top guest ratings.</p>
+    </div >
   );
 };

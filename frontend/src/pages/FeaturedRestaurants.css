@@ -8,6 +8,7 @@
 .featured-restaurants-page {
     min-height: 90vh;
     padding: 20px;
+    margin-top: auto;
     background-color: var(--gt-black);
     color: var(--gt-text);
     display: flex;
@@ -20,6 +21,16 @@
     font-size: clamp(1.8rem, 2.5vw, 2.5rem);
     color: var(--gt-champagne);
     margin-bottom: 32px;
+    margin-top: 15px;
+}
+
+.featured-restaurants-footer {
+    font-family: var(--gt-font-serif);
+    font-size: 20px;
+    color: var(--gt-text-muted);
+    margin-top: 64px;
+    width: 500px;
+    text-align: center;
 }
 
 .featured-restaurants-container {

@@ -6,9 +6,7 @@ export const NavBar = () => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    // Hysteresis: turn ON after 80px, turn OFF only when back under 20px.
-    // A single threshold (50px) makes the nav flicker when the scroll
-    // position sits right at the boundary.
+
     const handleScroll = () => {
       const y = window.scrollY;
       setScrolled((previous) => (previous ? y > 20 : y > 80));
@@ -20,8 +18,7 @@ export const NavBar = () => {
   }, []);
 
   return (
-    // The wrapper keeps a constant height in the page flow, so the nav
-    // shrinking never moves the content below it.
+
     <header className="nav-bar-wrapper">
       <nav className={`nav-bar-container ${scrolled ? "scrolled" : ""}`}>
         <div className="nav-bar-left-side">
@@ -32,11 +29,13 @@ export const NavBar = () => {
         </div>
 
         <div className="nav-bar-center">
-          <img
-            className="nav-logo default-logo"
-            src="/thicker%20logo.png"
-            alt="Golden Table"
-          />
+          
+            <img
+              className="nav-logo default-logo"
+              src="/thicker%20logo.png"
+              alt="Golden Table"
+            />
+          
           <img
             className="nav-logo compact-logo"
             src="/newLogos/text-logo.png.png"
