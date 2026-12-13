@@ -6,18 +6,27 @@ import { useRef } from "react"
 
 const App = () => {
 
-  const sectionRef = useRef(null)
+  const sectionRefFeatured = useRef(null)
 
   function handleScrollFeaturedRestaurants() {
-    sectionRef.current?.scrollIntoView({
+    sectionRefFeatured.current?.scrollIntoView({
       behavior: 'smooth', // 'smooth' for animation, 'auto' for instant jump
       block: 'end',     // aligns element to the 'start', 'center', or 'end' of the viewport
     });
   }
 
+  const sectionRefHero = useRef(null)
+
+  function handleScrollHero() {
+    sectionRefHero.current?.scrollIntoView({
+      behavior: "smooth",
+      block: 'end'
+    })
+  }
+
   return (
     <Routes>
-      <Route path="/" element={<HomePage scroll={handleScrollFeaturedRestaurants} sectionRef={sectionRef}/>}></Route>
+      <Route path="/" element={<HomePage handleScrollFeaturedRestaurants={handleScrollFeaturedRestaurants} sectionRefFeatured={sectionRefFeatured} handleScrollHero={handleScrollHero} sectionRefHero={sectionRefHero} />}></Route>
       <Route path="/login" element={<LoginPage />}></Route>
       <Route path="/signup" element={<SignupPage />}></Route>
     </Routes>

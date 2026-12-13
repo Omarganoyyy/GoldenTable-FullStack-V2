@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import "./Hero.css";
 
-export function Hero({ scroll }) {
+export function Hero({ sectionRefHero, scrollToFeatured }) {
   return (
-    <section className="hero">
+    <section ref={sectionRefHero} className="hero">
       <div className="left-side">
         <p>
           Choose
@@ -20,7 +20,7 @@ export function Hero({ scroll }) {
         </div>
 
         <div className="buttons">
-          <Link onClick={scroll}>Featured Restaurants</Link>
+          <Link to="/" onClick={scrollToFeatured}>Featured Restaurants</Link>
           <Link to="/restaurants">Explore Restaurants</Link>
         </div>
       </div>

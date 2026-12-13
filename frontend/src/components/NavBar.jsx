@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Menu, Search } from "lucide-react";
 import "./NavBar.css";
 
-export const NavBar = () => {
+export const NavBar = ({ scroll }) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -29,18 +29,21 @@ export const NavBar = () => {
         </div>
 
         <div className="nav-bar-center">
-          
-            <img
-              className="nav-logo default-logo"
-              src="/thicker%20logo.png"
-              alt="Golden Table"
-            />
-          
+
+          <img
+            className="nav-logo default-logo"
+            src="/thicker%20logo.png"
+            alt="Golden Table"
+            onClick={scroll}
+          />
+
           <img
             className="nav-logo compact-logo"
             src="/newLogos/text-logo.png.png"
             alt=""
             aria-hidden="true"
+            onClick={scroll}
+
           />
         </div>
 

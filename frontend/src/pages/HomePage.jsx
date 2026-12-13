@@ -3,12 +3,12 @@ import { NavBar } from "../components/NavBar"
 import { WhyGoldenTable } from "../components/WhyGoldenTable"
 import { FeaturedRestaurants } from "./FeaturedRestaurants"
 
-export const HomePage = ({ scroll, sectionRef }) => {
+export const HomePage = ({ handleScrollFeaturedRestaurants, sectionRefFeatured, sectionRefHero, handleScrollHero }) => {
     return (
         <>
-            <NavBar />
-            <Hero scroll={scroll} />
-            <FeaturedRestaurants sectionRef={sectionRef} />
+            <NavBar scroll={handleScrollHero} />
+            <Hero sectionRefHero={sectionRefHero} scrollToFeatured={handleScrollFeaturedRestaurants} />
+            <FeaturedRestaurants sectionRef={sectionRefFeatured} />
             <WhyGoldenTable />
         </>
     )
