@@ -1,6 +1,7 @@
+
 import { Link, useNavigate } from 'react-router-dom';
-import { AuthPagesImage } from '../components/AuthPagesImage';
 import { useState } from 'react';
+import { AuthPagesImage } from '../components/AuthPagesImage';
 import api, { errorMessage } from '../api/client';
 import './SignupPage.css';
 
@@ -13,21 +14,28 @@ export const SignupPage = () => {
         password: '',
         confirmPassword: ''
     });
-    
+
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
-    const [done, setDone] = useState(false);
-    const navigate = useNavigate()
+
+    const navigate = useNavigate();
 
     const handleFormData = (e) => {
         const { name, value } = e.target;
-        setFormData((prev) => ({ ...prev, [name]: value }));
+
+        setFormData((prev) => ({
+            ...prev,
+            [name]: value
+        }));
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        if (loading) return;
+
         setError('');
 
         if (formData.password !== formData.confirmPassword) {
@@ -38,9 +46,29 @@ export const SignupPage = () => {
         setLoading(true);
 
         try {
-            await api.post('/auth/signup', formData);
-            setDone(true);
-            navigate("/confirm-email")
+            const payload = {
+                ...formData,
+                email: formData.email.trim().toLowerCase()
+            };
+
+            const { data } = await api.post(
+                '/auth/signup',
+                payload
+            );
+
+            if (!data.userId) {
+                throw new Error(
+                    'Signup response is missing user ID'
+                );
+            }
+
+            navigate('/confirm-email', {
+                state: {
+                    userId: data.userId
+                },
+                replace: true
+            });
+
         } catch (err) {
             setError(errorMessage(err));
         } finally {
@@ -48,34 +76,24 @@ export const SignupPage = () => {
         }
     };
 
-    if (done) {
-        return (
-            <div className="signup-page-container">
-                <div className="signup-container">
-                    <div className="signup-data-box">
-                        <p className="signup-title">Check Your Email</p>
-
-                        <p className="auth-switch">
-                            We sent a confirmation code to {formData.email}. Confirm the account, then log in.
-                        </p>
-
-                        <Link className="auth-switch" to="/login">Go to login</Link>
-                    </div>
-
-                    <AuthPagesImage />
-                </div>
-            </div>
-        );
-    }
-
     return (
         <div className="signup-page-container">
-            <form onSubmit={handleSubmit} className="signup-container">
+            <form
+                onSubmit={handleSubmit}
+                className="signup-container"
+            >
                 <div className="signup-data-box">
-                    <p className="signup-title">Create Your Account</p>
+
+                    <p className="signup-title">
+                        Create Your Account
+                    </p>
 
                     <div className="signup-inputs">
-                        <label htmlFor="first-name-input">First Name</label>
+
+                        <label htmlFor="first-name-input">
+                            First Name
+                        </label>
+
                         <input
                             id="first-name-input"
                             className="first-name-input"
@@ -87,7 +105,10 @@ export const SignupPage = () => {
                             onChange={handleFormData}
                         />
 
-                        <label htmlFor="last-name-input">Last Name</label>
+                        <label htmlFor="last-name-input">
+                            Last Name
+                        </label>
+
                         <input
                             id="last-name-input"
                             className="last-name-input"
@@ -99,7 +120,10 @@ export const SignupPage = () => {
                             onChange={handleFormData}
                         />
 
-                        <label htmlFor="phone-input">Phone</label>
+                        <label htmlFor="phone-input">
+                            Phone
+                        </label>
+
                         <input
                             id="phone-input"
                             className="phone-input"
@@ -111,7 +135,10 @@ export const SignupPage = () => {
                             onChange={handleFormData}
                         />
 
-                        <label htmlFor="email-input">Email</label>
+                        <label htmlFor="email-input">
+                            Email
+                        </label>
+
                         <input
                             id="email-input"
                             className="email-input"
@@ -123,7 +150,10 @@ export const SignupPage = () => {
                             onChange={handleFormData}
                         />
 
-                        <label htmlFor="password-input">Password</label>
+                        <label htmlFor="password-input">
+                            Password
+                        </label>
+
                         <div className="password-input-wrapper">
                             <input
                                 id="password-input"
@@ -135,17 +165,25 @@ export const SignupPage = () => {
                                 value={formData.password}
                                 onChange={handleFormData}
                             />
+
                             <button
                                 type="button"
                                 className="toggle-password-btn"
-                                onClick={() => setShowPassword((prev) => !prev)}
-                                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                                onClick={() =>
+                                    setShowPassword((prev) => !prev)
+                                }
+                                aria-label={
+                                    showPassword ? 'Hide password' : 'Show password'
+                                }
                             >
                                 {showPassword ? 'Hide' : 'Show'}
                             </button>
                         </div>
 
-                        <label htmlFor="confirm-password-input">Confirm Password</label>
+                        <label htmlFor="confirm-password-input">
+                            Confirm Password
+                        </label>
+
                         <div className="password-input-wrapper">
                             <input
                                 id="confirm-password-input"
@@ -157,26 +195,43 @@ export const SignupPage = () => {
                                 value={formData.confirmPassword}
                                 onChange={handleFormData}
                             />
+
                             <button
                                 type="button"
                                 className="toggle-password-btn"
-                                onClick={() => setShowConfirmPassword((prev) => !prev)}
-                                aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                                onClick={() =>
+                                    setShowConfirmPassword((prev) => !prev)
+                                }
+                                aria-label={
+                                    showConfirmPassword
+                                        ? 'Hide confirm password'
+                                        : 'Show confirm password'
+                                }
                             >
                                 {showConfirmPassword ? 'Hide' : 'Show'}
                             </button>
                         </div>
 
-                        {error && <p className="form-error">{error}</p>}
+                        {error && (
+                            <p className="form-error">
+                                {error}
+                            </p>
+                        )}
+
                     </div>
 
-                    <button type="submit" disabled={loading}>
-                        {loading ? 'Signing up...' : 'Sign Up'}
+                    <button
+                        type="submit"
+                        disabled={loading}
+                    >
+                        {loading ? 'Creating Account...' : 'Sign Up'}
                     </button>
 
                     <p className="auth-switch">
-                        Already have an account? <Link to="/login">Login</Link>
+                        Already have an account?{' '}
+                        <Link to="/login">Login</Link>
                     </p>
+
                 </div>
 
                 <AuthPagesImage />

@@ -8,7 +8,7 @@ export const profile = async (req, res, next) => {
     try {
         const user = req.user;
 
-        req.user.phone = decrypt(req.user.phone);
+        if (req.user.phone) req.user.phone = decrypt(req.user.phone);
 
         return res.status(200).json({
             message: "User profile retrieved successfully",

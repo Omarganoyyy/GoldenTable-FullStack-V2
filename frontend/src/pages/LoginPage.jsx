@@ -3,6 +3,7 @@ import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './LoginPage.css';
 import { AuthPagesImage } from '../components/AuthPagesImage';
+import { errorMessage } from '../api/client';
 
 export const LoginPage = () => {
     const [form, setForm] = useState({ email: '', password: '' });
@@ -31,7 +32,15 @@ export const LoginPage = () => {
             const to = location.state?.from?.pathname || '/';
             navigate(to, { replace: true });
         } catch (err) {
-            setError(err.response?.data?.message || 'Something went wrong, try again');
+            const data = err.response?.data;
+
+            // Send unverified users to the code screen.
+            if (data?.code === 'EMAIL_NOT_VERIFIED') {
+                navigate('/confirm-email', { state: { userId: data.userId } });
+                return;
+            }
+
+            setError(errorMessage(err));
         } finally {
             setLoading(false);
         }

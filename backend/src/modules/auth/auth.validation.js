@@ -19,14 +19,14 @@ export const signup = {
 
 export const confirmEmail = {
     body: Joi.object().keys({
-        email: generalFields.email.required(),
+        userId: generalFields.id.required(),
         otp: generalFields.otp.required(),
     }).required().options({ allowUnknown: false }),
 }
 
 export const resendConfirmEmail = {
     body: Joi.object().keys({
-        email: generalFields.email.required(),
+        userId: generalFields.id.required(),
     }).required().options({ allowUnknown: false }),
 }
 
