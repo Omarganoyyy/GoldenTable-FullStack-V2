@@ -11,6 +11,13 @@ export const vibesOptions = [
     "live-music"
 ];
 
+// const TIME_REGEX = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+export const HOUR_12_REGEX = /^(0[1-9]|1[0-2]):00 (AM|PM)$/;
+
+export const DEFAULT_OPENING = "12:00 PM";
+export const DEFAULT_CLOSING = "11:00 PM";
+
 const restaurantSchema = new mongoose.Schema({
     name: {
         type: String,
@@ -65,7 +72,17 @@ const restaurantSchema = new mongoose.Schema({
     deletedAt: {
         type: Date,
         default: null
-    }
+    },
+    openingTime: {
+        type: String,
+        default: DEFAULT_OPENING,
+        match: [HOUR_12_REGEX, "Time must be a full hour in 12-hour format, e.g. 07:00 PM"]
+    },
+    closingTime: {
+        type: String,
+        default: DEFAULT_CLOSING,
+        match: [HOUR_12_REGEX, "Time must be a full hour in 12-hour format, e.g. 07:00 PM"]
+    },
 
 
 }, { timestamps: true });

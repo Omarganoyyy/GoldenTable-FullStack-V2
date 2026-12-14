@@ -1,5 +1,6 @@
 import joi from "joi";
 import { vibesOptions } from "../DB/schema/restaurant.schema.js";
+import { tableShapeEnum } from "../DB/schema/table.schema.js";
 
 export const generalFields = {
 
@@ -53,7 +54,44 @@ export const generalFields = {
         "string.hex": "Invalid restaurant ID",
         "string.length": "Restaurant ID must be 24 characters long",
         "any.required": "Restaurant ID is required"
-    })
+    }),
+    time: joi.string().pattern(/^(0[1-9]|1[0-2]):00 (AM|PM)$/).messages({
+        "string.pattern.base": "Time must be a full hour in 12-hour format, e.g. 07:00 PM",
+    }),
+    date: joi.string()
+        .pattern(/^\d{2}-\d{2}-\d{4}$/)
+        .custom((value, helpers) => {
+            const [d, m, y] = value.split("-").map(Number);
+            const parsed = new Date(Date.UTC(y, m - 1, d));
+
+            const valid =
+                parsed.getUTCFullYear() === y &&
+                parsed.getUTCMonth() === m - 1 &&
+                parsed.getUTCDate() === d;
+
+            return valid ? value : helpers.error("date.invalid");
+        })
+        .messages({
+            "string.pattern.base": "Date must be in DD-MM-YYYY format",
+            "date.invalid": "Date is not a real calendar date",
+        }),
+    tableNumber: joi.string().min(2).max(10).messages({
+        "string.min": "Table Number must be at least 2 characters long",
+        "string.max": "Table Number must be at most 10 characters long",
+        "string.required": "Table Number is required"
+    }),
+    capacity: joi.number().min(1).max(12).messages({
+        "number.min": "Capacity must be at least 1 characters long",
+        "number.max": "Capacity must be at most 12 characters long",
+        "number.required": "Capacity Number is required"
+    }),
+    shape: joi.string().valid(...Object.values(tableShapeEnum)),
+    position: joi.object({
+        x: joi.number().min(0),
+        y: joi.number().min(0)
+    }),
+
+    rotation: joi.number().valid(0, 90).default(0)
 }
 
 export const validation = (schema) => {

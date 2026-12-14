@@ -39,4 +39,15 @@ router.delete("/:restaurantId/permanent", authentication({ tokenType: tokenTypeE
     authorization({ accessRoles: endpoint.hardDeleteRestaurant }),
     validation(validators.hardDeleteRestaurant), restaurantService.hardDeleteRestaurant);
 
+router.get("/:slug/time-slot", authentication({ tokenType: tokenTypeEnum.access }),
+    validation(validators.getTimeSlots), restaurantService.getTimeSlots)
+
+router.post("/:restaurantId/add-table", authentication({ tokenType: tokenTypeEnum.access }),
+    authorization({ accessRoles: endpoint.addTable }),
+    validation(validators.addTable), restaurantService.addTable)
+
+router.post("/:tableId/update-table", authentication({ tokenType: tokenTypeEnum.access }),
+    authorization({ accessRoles: endpoint.updateTable }),
+    validation(validators.updateTable), restaurantService.updateTable)
+
 export default router;
