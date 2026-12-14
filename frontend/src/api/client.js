@@ -1,6 +1,3 @@
-// src/api/client.js
-// Matches the actual backend contract: { message, credentials: { accessToken, refreshToken } }
-// and routes mounted at /auth, /user, /restaurant with no /api/v1 prefix.
 import axios from 'axios';
 
 export const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
@@ -20,7 +17,6 @@ export const clearTokens = () => {
 
 export const getRefreshToken = () => refreshToken;
 
-// one place that knows how to trade a refresh token for a new pair
 export const refreshSession = async (token) => {
     const { data } = await axios.post(
         BASE_URL + '/auth/refresh-token',
@@ -28,17 +24,17 @@ export const refreshSession = async (token) => {
         { headers: { Authorization: 'Bearer ' + token } }
     );
     setTokens(data.credentials);
+    if (data.credentials?.refreshToken) localStorage.setItem('gt_refresh', data.credentials.refreshToken);
     return data.credentials;
 };
 
-// the backend sends { message } and { error_message, validationError },
-// not { error: { message } }. Without this every failure looks identical.
-export const errorMessage = (err) =>
-    err.response?.data?.error?.message ??
-    err.response?.data?.error_message ??
-    err.response?.data?.message ??
-    err.response?.data?.validationError?.[0]?.details?.[0]?.message ??
-    'Something went wrong, try again';
+export const errorMessage = (err) => {
+    const data = err?.response?.data;
+    const validationMessage = data?.validationError?.flatMap((item) => item.details ?? [])[0]?.message;
+    return validationMessage ?? data?.error?.message ?? data?.message ??
+        data?.error_message ??
+        (err?.request ? 'Unable to reach the server. Check your connection and try again.' : err?.message || 'Something went wrong. Please try again.');
+};
 
 const api = axios.create({ baseURL: BASE_URL });
 
@@ -55,21 +51,19 @@ api.interceptors.response.use(
         const original = error.config;
         const isRefreshCall = original?.url?.includes('/auth/refresh-token');
 
-        if (error.response?.status !== 401 || original._retry || isRefreshCall || !refreshToken) {
+        if (error.response?.status !== 401 || !original || original._retry || isRefreshCall || !refreshToken) {
             return Promise.reject(error);
         }
 
         original._retry = true;
 
         try {
-            if (!refreshing) refreshing = refreshSession(refreshToken);
+            if (!refreshing) refreshing = refreshSession(refreshToken).finally(() => { refreshing = null; });
             const credentials = await refreshing;
-            refreshing = null;
 
             original.headers.Authorization = 'Bearer ' + credentials.accessToken;
             return api(original);
         } catch (err) {
-            refreshing = null;
             clearTokens();
             localStorage.removeItem('gt_refresh');
             window.location.href = '/login';
