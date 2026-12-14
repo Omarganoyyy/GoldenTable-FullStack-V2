@@ -3,6 +3,7 @@ import { HomePage } from "./pages/HomePage"
 import { LoginPage } from "./pages/LoginPage"
 import { SignupPage } from "./pages/SignupPage"
 import { useRef } from "react"
+import { ConfirmEmailPage } from "./pages/ConfirmEmail"
 
 const App = () => {
 
@@ -29,6 +30,7 @@ const App = () => {
       <Route path="/" element={<HomePage handleScrollFeaturedRestaurants={handleScrollFeaturedRestaurants} sectionRefFeatured={sectionRefFeatured} handleScrollHero={handleScrollHero} sectionRefHero={sectionRefHero} />}></Route>
       <Route path="/login" element={<LoginPage />}></Route>
       <Route path="/signup" element={<SignupPage />}></Route>
+      <Route path="/confirm-email" element={<ConfirmEmailPage />}></Route>
     </Routes>
   )
 }

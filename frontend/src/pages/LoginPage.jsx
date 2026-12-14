@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import './LoginPage.css';
+import { AuthPagesImage } from '../components/AuthPagesImage';
 
 export const LoginPage = () => {
     const [form, setForm] = useState({ email: '', password: '' });
@@ -29,47 +31,57 @@ export const LoginPage = () => {
             const to = location.state?.from?.pathname || '/';
             navigate(to, { replace: true });
         } catch (err) {
-            setError(err.response?.data?.error?.message || 'Something went wrong, try again');
+            setError(err.response?.data?.message || 'Something went wrong, try again');
         } finally {
             setLoading(false);
         }
     };
 
     return (
-        <form onSubmit={handleSubmit} className="login-container">
-            <p className="login-title">Welcome Back!</p>
+        <div className="login-page-container">
+            <form onSubmit={handleSubmit} className="login-container">
+                <AuthPagesImage />
 
-            <div className="login-inputs">
-                <label htmlFor="email-input">Email</label>
-                <input
-                    id="email-input"
-                    className="email-input"
-                    type="email"
-                    required
-                    name="email"
-                    value={form.email}
-                    onChange={handleChange}
-                    autoComplete="email"
-                />
+                <div className="login-data-box">
+                    <p className="login-title">Welcome Back!</p>
 
-                <label htmlFor="password-input">Password</label>
-                <input
-                    id="password-input"
-                    className="password-input"
-                    type="password"
-                    required
-                    name="password"
-                    value={form.password}
-                    onChange={handleChange}
-                    autoComplete="current-password"
-                />
+                    <div className="login-inputs">
+                        <label htmlFor="email-input">Email</label>
+                        <input
+                            id="email-input"
+                            className="email-input"
+                            type="email"
+                            required
+                            name="email"
+                            value={form.email}
+                            onChange={handleChange}
+                            autoComplete="email"
+                        />
 
-                {error && <p className="form-error">{error}</p>}
-            </div>
+                        <label htmlFor="password-input">Password</label>
+                        <input
+                            id="password-input"
+                            className="password-input"
+                            type="password"
+                            required
+                            name="password"
+                            value={form.password}
+                            onChange={handleChange}
+                            autoComplete="current-password"
+                        />
 
-            <button type="submit" disabled={loading}>
-                {loading ? 'Logging in...' : 'Login'}
-            </button>
-        </form>
+                        {error && <p className="form-error">{error}</p>}
+                    </div>
+
+                    <button type="submit" disabled={loading}>
+                        {loading ? 'Logging in...' : 'Login'}
+                    </button>
+
+                    <p className="auth-switch">
+                        Don&apos;t have an account? <Link to="/signup">Sign up</Link>
+                    </p>
+                </div>
+            </form>
+        </div>
     );
 };

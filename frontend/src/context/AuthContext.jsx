@@ -1,9 +1,8 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import axios from 'axios';
-import api, { setAccessToken } from '../api/client';
+import api, { setTokens, clearTokens, refreshSession } from '../api/client';
 
-const API = "http://localhost:3000";
 const AuthContext = createContext(null);
+const REFRESH_KEY = 'gt_refresh';
 
 let bootstrapped = false;
 
@@ -15,14 +14,22 @@ export function AuthProvider({ children }) {
         if (bootstrapped) return;
         bootstrapped = true;
 
+        const stored = localStorage.getItem(REFRESH_KEY);
+        if (!stored) {
+            setLoading(false);
+            return;
+        }
+
         (async () => {
             try {
-                const { data } = await axios.post(API + '/auth/refresh-token', {}, { withCredentials: true });
-                setAccessToken(data.data.accessToken);
+                const credentials = await refreshSession(stored);
+                localStorage.setItem(REFRESH_KEY, credentials.refreshToken);
 
-                const me = await api.get('/auth/me');
-                setUser(me.data.data.user);
+                const { data } = await api.get('/user/profile');
+                setUser(data.user);
             } catch (err) {
+                localStorage.removeItem(REFRESH_KEY);
+                clearTokens();
                 setUser(null);
             } finally {
                 setLoading(false);
@@ -31,20 +38,23 @@ export function AuthProvider({ children }) {
     }, []);
 
     const login = async (email, password) => {
-        const { data } = await axios.post(API + '/auth/login', { email, password }, { withCredentials: true });
-        setAccessToken(data.data.accessToken);
+        const { data } = await api.post('/auth/login', { email, password });
+        setTokens(data.credentials);
+        localStorage.setItem(REFRESH_KEY, data.credentials.refreshToken);
 
-        const me = await api.get('/auth/me');
-        setUser(me.data.data.user);
-        return me.data.data.user;
+        const profile = await api.get('/user/profile');
+        setUser(profile.data.user);
+        return profile.data.user;
     };
 
     const logout = async () => {
         try {
-            await axios.post(API + '/auth/logout', {}, { withCredentials: true });
+            await api.post('/user/logout');
         } catch (err) {
+            // the session is gone locally either way
         }
-        setAccessToken(null);
+        localStorage.removeItem(REFRESH_KEY);
+        clearTokens();
         setUser(null);
     };
 
