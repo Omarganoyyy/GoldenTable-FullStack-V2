@@ -19,7 +19,7 @@ const tableSchema = new mongoose.Schema({
 
     shape: {
         type: String,
-        enum: ["ROUND", "SQUARE", "RECTANGLE",],
+        enum: ["circle", "square", "rectangle",],
         required: true
     },
 
