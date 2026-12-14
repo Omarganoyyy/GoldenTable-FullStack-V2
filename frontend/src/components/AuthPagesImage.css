@@ -1,0 +1,23 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.auth-img-container {
+    background-color: var(--gt-black);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.auth-logo {
+    width: 150px;
+}
+
+.auth-img {
+    width: 200px;
+    border: solid 1px var(--gt-gold);
+}

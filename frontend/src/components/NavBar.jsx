@@ -1,47 +1,63 @@
-import { House, Search, User, Info } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Menu, Search } from "lucide-react";
 import "./NavBar.css";
-import { Link } from "react-router-dom";
 
-export function NavBar() {
+export const NavBar = ({ scroll }) => {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+
+    const handleScroll = () => {
+      const y = window.scrollY;
+      setScrolled((previous) => (previous ? y > 20 : y > 80));
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <div className="nav-bar">
-      <div className="left-side">
-        <Link to={'/'}><img src="/logo-png.PNG" alt="Logo" /></Link>
-      </div>
 
-      <div className="center">
-        <Link to={'/'}><img src="/text-png.png" alt="Logo Text" /></Link>
-      </div>
+    <header className="nav-bar-wrapper">
+      <nav className={`nav-bar-container ${scrolled ? "scrolled" : ""}`}>
+        <div className="nav-bar-left-side">
+          <button type="button" className="nav-btn" aria-label="Open menu">
+            <Menu size={20} />
+            <span>MENU</span>
+          </button>
+        </div>
 
-      <div className="right-side">
-        <ul>
-          <li>
-            <Link to={'/'} aria-label="Home"><House /></Link>
-          </li>
+        <div className="nav-bar-center">
 
-          <li>
-            <Link aria-label="Search">
-              <Search />
-            </Link>
-          </li>
+          <img
+            className="nav-logo default-logo"
+            src="/thicker%20logo.png"
+            alt="Golden Table"
+            onClick={scroll}
+          />
 
-          <li>
-            <Link to="/profile" aria-label="Profile">
-              <User />
-            </Link>
-          </li>
+          <img
+            className="nav-logo compact-logo"
+            src="/newLogos/text-logo.png.png"
+            alt=""
+            aria-hidden="true"
+            onClick={scroll}
 
-          <li>
-            <Link aria-label="Info">
-              <Info />
-            </Link>
-          </li>
-        </ul>
-      </div>
+          />
+        </div>
 
-
-
-    </div>
+        <div className="nav-bar-right-side">
+          <button
+            type="button"
+            className="nav-btn"
+            aria-label="Search a restaurant"
+          >
+            <Search size={20} />
+            <span>SEARCH A RESTAURANT</span>
+          </button>
+        </div>
+      </nav>
+    </header>
   );
-}
+};

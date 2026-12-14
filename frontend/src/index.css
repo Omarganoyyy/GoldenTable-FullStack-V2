@@ -1,0 +1,101 @@
+/* golden-table-theme.css
+   Golden Table palette: black, soft black, gold, burgundy, champagne.
+   Import ONCE at the top of your app (main.jsx), then use var(--gt-*) everywhere. */
+
+:root {
+    /* ---------- blacks (surfaces) ---------- */
+    --gt-black: #0d0d0e;
+    /* page background */
+    --gt-black-2: #161618;
+    /* cards, form panels, navbar when scrolled */
+    --gt-black-3: #1f1f22;
+    /* raised / hover surfaces, inputs on cards */
+    --gt-line: #2a2a2d;
+    /* hairline borders, dividers */
+    --gt-line-strong: #3a3a3e;
+    /* hover borders */
+
+    /* ---------- text (warm white, pairs with champagne) ---------- */
+    --gt-text: #ece8df;
+    /* body text            15.9:1 on black */
+    --gt-text-muted: #a09a8f;
+    /* secondary text        7.0:1 on black */
+    --gt-text-faint: #77736a;
+    /* placeholders, captions only */
+
+    /* ---------- gold (primary accent) ---------- */
+    --gt-gold: #d4af37;
+    /* main accent, links, focus  9.2:1 on black */
+    --gt-gold-hover: #e0bf4d;
+    --gt-gold-deep: #aa771c;
+    /* gradient end */
+    --gt-gold-gradient: linear-gradient(135deg, #d4af37, #aa771c);
+    --gt-on-gold: #0d0d0e;
+    /* text on gold buttons */
+
+    /* ---------- champagne (soft highlight, headings accent, prices) ---------- */
+    --gt-champagne: #f5e6c8;
+    /* 15.8:1 on black */
+    --gt-champagne-dim: #d9c9a6;
+    /* subtle champagne for secondary highlights */
+
+    /* ---------- burgundy (secondary accent: reserved, selected, badges) ---------- */
+    --gt-burgundy: #8b2a3a;
+    /* fills only, white text on it = 8.4:1 */
+    --gt-burgundy-hover: #a03447;
+    --gt-burgundy-deep: #6b1d33;
+    /* pressed, dark sections */
+    --gt-burgundy-tint: #e39aa6;
+    /* burgundy used as TEXT or icon on dark (8.7:1) */
+    --gt-burgundy-bg: rgba(139, 42, 58, 0.18);
+    /* soft chip / row background */
+    --gt-burgundy-line: rgba(227, 154, 166, 0.45);
+    /* border for burgundy chips */
+    --gt-on-burgundy: #ffffff;
+
+    /* ---------- feedback ---------- */
+    --gt-success: #7fb596;
+    /* soft sage, readable on dark */
+    --gt-success-bg: rgba(127, 181, 150, 0.12);
+    --gt-danger: #ef7d73;
+    /* coral red, clearly different from burgundy */
+    --gt-danger-bg: rgba(239, 125, 115, 0.10);
+    --gt-warning: var(--gt-gold);
+
+    /* ---------- focus ---------- */
+    --gt-focus-ring: 0 0 0 3px rgba(212, 175, 55, 0.28);
+}
+
+/* ---------- map / table states (floor map) ---------- */
+:root {
+    --gt-table-available: var(--gt-gold);
+    /* gold outline */
+    --gt-table-selected: var(--gt-champagne);
+    /* filled champagne */
+    --gt-table-reserved: var(--gt-burgundy);
+    /* burgundy fill */
+    --gt-table-unavailable: #3a3a3e;
+    /* too small / blocked */
+}
+
+html,
+body {
+  background-color: var(--gt-black, #0b0a08);
+}
+
+/* ---------- ready-made usage examples (copy what you need) ---------- */
+/*
+body            { background: var(--gt-black); color: var(--gt-text); }
+.card           { background: var(--gt-black-2); border: 1px solid var(--gt-line); }
+.card:hover     { background: var(--gt-black-3); border-color: var(--gt-line-strong); }
+h1, h2          { color: #fff; }
+h1 em           { color: var(--gt-gold); font-style: italic; }
+.price          { color: var(--gt-champagne); }
+a               { color: var(--gt-gold); }
+a:hover         { color: var(--gt-champagne); }
+input:focus     { border-color: var(--gt-gold); box-shadow: var(--gt-focus-ring); }
+.btn-primary    { background: var(--gt-gold-gradient); color: var(--gt-on-gold); }
+.btn-secondary  { background: transparent; border: 1px solid var(--gt-gold); color: var(--gt-gold); }
+.badge-reserved { background: var(--gt-burgundy-bg); border: 1px solid var(--gt-burgundy-line); color: var(--gt-burgundy-tint); }
+.badge-solid    { background: var(--gt-burgundy); color: var(--gt-on-burgundy); }
+*/

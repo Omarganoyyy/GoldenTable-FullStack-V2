@@ -1,0 +1,130 @@
+.why-golden-table {
+    min-height: 90vh;
+    background-color: var(--gt-black);
+    color: var(--gt-text);
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    /* Matches your 10vh scrolled navbar & scroll-snapping setup */
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    scroll-margin-top: 10vh;
+}
+
+.why-header {
+    max-width: 650px;
+    margin: 0 auto clamp(32px, 4vw, 48px);
+}
+
+.why-subtitle {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--gt-gold);
+    font-family: var(--gt-font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.why-header h2 {
+    margin-bottom: 14px;
+    color: var(--gt-champagne);
+    font-family: var(--gt-font-serif);
+    font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+    font-weight: 500;
+}
+
+.why-header p {
+    color: var(--gt-text-muted, #aaa);
+    font-family: var(--gt-font-sans);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.why-golden-table img {
+    margin-top: 35px;
+    width: 200px;
+    margin-bottom: 0;
+}
+
+.benefits-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.benefit-card {
+    padding: 36px 24px;
+    border: 1px solid var(--gt-line);
+    border-radius: 4px;
+    background-color: var(--gt-black-2);
+    transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.benefit-card:hover {
+    border-color: var(--gt-gold);
+    transform: translateY(-6px);
+}
+
+.benefit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 50%;
+    color: var(--gt-gold);
+}
+
+.benefit-card h3 {
+    margin-bottom: 12px;
+    color: var(--gt-champagne);
+    font-family: var(--gt-font-serif);
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.benefit-card p {
+    color: var(--gt-text-muted, #aaa);
+    font-family: var(--gt-font-sans);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+@media (max-width: 850px) {
+    .why-golden-table {
+        padding: 48px 20px;
+    }
+
+    .benefits-container {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+    }
+
+    .benefit-card {
+        padding: 32px 22px;
+    }
+}
+
+@media (max-width: 700px) {
+    .why-golden-table {
+        scroll-margin-top: 72px;
+        /* Matches mobile navbar height */
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .benefit-card {
+        transition: none;
+    }
+}

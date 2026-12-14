@@ -49,6 +49,11 @@ export const generalFields = {
     slug: joi.string().lowercase().max(100).pattern(/^[a-z0-9]+(-[a-z0-9]+)*$/).messages({
         "string.pattern.base": "Invalid restaurant slug",
     }),
+    toggleFavorite: joi.string().hex().length(24).required().messages({
+        "string.hex": "Invalid restaurant ID",
+        "string.length": "Restaurant ID must be 24 characters long",
+        "any.required": "Restaurant ID is required"
+    })
 }
 
 export const validation = (schema) => {

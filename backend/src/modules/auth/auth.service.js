@@ -3,7 +3,7 @@ import { sendEmail, sendForgotPasswordEmail } from '../../utils/email/sendEmail.
 import { decrypt, encrypt } from '../../utils/security/encryption.security.js';
 import { compareHash, generateHash } from '../../utils/security/hash.security.js';
 import { generateOTP } from '../../utils/security/otp.security.js';
-import { generateToken, logincredentials } from '../../utils/security/token.security.js';
+import { logincredentials } from '../../utils/security/token.security.js';
 
 export const signup = async (req, res, next) => {
     try {
@@ -210,8 +210,6 @@ export const login = async (req, res, next) => {
             return res.status(403).json({ message: "Your account has been blocked" });
         }
 
-        // const decryptedPhone = decrypt(user.phone);
-
         const credentials = await logincredentials({ user });
 
         return res.status(200).json({
@@ -309,50 +307,6 @@ export const forgotPassword = async (req, res, next) => {
     }
 };
 
-// export const resendForgotPassword = async (req, res, next) => {
-//     try {
-//         const { email } = req.body;
-//         const normalizedEmail = email.toLowerCase().trim();
-
-//         const user = await UserModel.findOne({ email: normalizedEmail }).select("+resetPasswordOTPExpires");
-
-//         if (!user) {
-//             return res.status(404).json({ message: "User not found" });
-//         }
-
-//         if (!user.verifiedEmail) {
-//             return res.status(400).json({ message: "Email is not verified" });
-//         }
-
-//         if (user.resetPasswordOTPExpires < Date.now()) {
-//             const rawOtp = generateOTP();
-//             const hashedOtp = await generateHash(rawOtp);
-//             const otpExpires = new Date(Date.now() + 10 * 60 * 1000);
-
-//             await UserModel.updateOne(
-//                 { _id: user._id },
-//                 {
-//                     $set: {
-//                         confirmEmailOTP: hashedOtp,
-//                         confirmEmailOTPExpires: otpExpires
-//                     }
-//                 }
-//             );
-
-//             await sendForgotPasswordEmail(normalizedEmail, rawOtp);
-
-//             return res.status(201).json({
-//                 message: "Otp sent successfully. Check your email for the new confirmation code"
-//             });
-//         }
-
-//         return res.status(400).json({ message: "Otp has already been sent. Please check your email." });
-
-//     } catch (error) {
-//         return next(error);
-//     }
-// };
-
 export const resetPassword = async (req, res, next) => {
     try {
         const { email, otp, password, confirmPassword } = req.body;
@@ -361,9 +315,9 @@ export const resetPassword = async (req, res, next) => {
             return res.status(400).json({ message: "Missing inputs" });
         }
 
-        // if (password !== confirmPassword) {
-        //     return res.status(400).json({ message: "Passwords do not match" });
-        // }
+        if (password !== confirmPassword) {
+            return res.status(400).json({ message: "Passwords do not match" });
+        }
 
         const normalizedEmail = email.toLowerCase().trim();
 
