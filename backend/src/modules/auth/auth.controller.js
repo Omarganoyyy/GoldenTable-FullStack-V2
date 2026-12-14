@@ -4,8 +4,6 @@ import { validation } from "../../middleware/validation.middleware.js";
 import * as authService from './auth.service.js'
 import { authentication } from "../../middleware/authentication.middleware.js";
 import { tokenTypeEnum } from "../../utils/security/token.security.js";
-import { authorization } from "../../middleware/authorization.middleware.js";
-import { endpoint } from "./auth.authorization.js";
 const router = Router()
 
 router.post('/signup', validation(validators.signup), authService.signup)

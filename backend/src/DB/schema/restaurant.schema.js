@@ -1,5 +1,16 @@
 import mongoose from "mongoose";
 
+export const vibesOptions = [
+    "romantic",
+    "family",
+    "casual",
+    "fine-dining",
+    "outdoor",
+    "rooftop",
+    "business",
+    "live-music"
+];
+
 const restaurantSchema = new mongoose.Schema({
     name: {
         type: String,
