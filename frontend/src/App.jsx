@@ -4,6 +4,7 @@ import { LoginPage } from "./pages/LoginPage"
 import { SignupPage } from "./pages/SignupPage"
 import { useRef } from "react"
 import { ConfirmEmailPage } from "./pages/ConfirmEmail"
+import { RestaurantMap } from "./pages/RestaurantMap"
 
 const App = () => {
 
@@ -31,6 +32,7 @@ const App = () => {
       <Route path="/login" element={<LoginPage />}></Route>
       <Route path="/signup" element={<SignupPage />}></Route>
       <Route path="/confirm-email" element={<ConfirmEmailPage />}></Route>
+      <Route path="/restaurant-map" element={<RestaurantMap />}></Route>
     </Routes>
   )
 }
