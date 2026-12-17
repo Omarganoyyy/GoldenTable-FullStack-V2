@@ -19,6 +19,15 @@
     align-items: start;
 }
 
+.restaurant-map-page {
+    padding: 24px;
+}
+
+.empty-tables-message {
+    color: var(--gt-text-muted);
+    margin: 0 0 14px;
+}
+
 /* ---------- Map workspace ---------- */
 
 .restaurant-map-container {
@@ -64,6 +73,19 @@
     transition:
         filter 0.2s ease,
         opacity 0.2s ease;
+
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.table-container:focus-visible {
+    outline: 2px solid var(--gt-champagne);
+    outline-offset: 4px;
+}
+
+.table-container.table-view-only {
+    cursor: pointer;
 }
 
 .table-container:hover {
@@ -132,6 +154,30 @@
 
     min-width: 0;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.table-controls p {
+    margin: 0;
+    color: var(--gt-text-muted);
+}
+
+.add-table-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--gt-line);
+}
+
+.add-table-form input,
+.add-table-form select {
+    width: 100%;
+    padding: 10px;
+    color: var(--gt-text);
+    background: var(--gt-black-3);
+    border: 1px solid var(--gt-line-strong);
+    border-radius: 8px;
+    box-sizing: border-box;
 }
 
 .table-controls h3 {
@@ -368,4 +414,9 @@
 .close-controls-btn:hover {
     border-color: var(--gt-gold);
     background: rgba(212, 175, 55, 0.08);
+}
+
+.close-controls-btn:disabled {
+    opacity: 0.65;
+    cursor: wait;
 }

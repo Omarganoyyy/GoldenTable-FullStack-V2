@@ -1,5 +1,4 @@
 import { RestaurantModel } from "../../DB/schema/restaurant.schema.js";
-import TableModel from "../../DB/schema/table.schema.js";
 import dayjs, { DATE_FORMAT, ZONE } from "../../utils/timeSlots/dayjs.js";
 import { toClosingHour, toHour, toLabel } from "../../utils/timeSlots/hours.js";
 import { getTodayCairo } from "../../utils/timeSlots/restaurant.timeSlot.js";
@@ -459,71 +458,3 @@ export const getTimeSlots = async (req, res, next) => {
         return next(error);
     }
 };
-
-export const addTable = async (req, res, next) => {
-    try {
-
-        const { restaurantId } = req.params;
-        const { tableNumber, capacity, shape, position, rotation } = req.body;
-
-        const restaurant = await RestaurantModel.findById(restaurantId)
-
-        if (!restaurant) {
-            return res.status(404).json({ message: "Restaurant not found" });
-        }
-
-        if (restaurant.isDeleted) {
-            return res.status(400).json({ message: "Restaurant is Deleted" });
-        }
-
-        const tables = await TableModel.create({
-            restaurantId,
-            tableNumber,
-            capacity,
-            shape,
-            position,
-            rotation
-        })
-
-        return res.status(200).json({
-            message: "Table has created Successfully",
-            tables
-        })
-
-    } catch (error) {
-        return next(error);
-    }
-}
-
-export const updateTable = async (req, res, next) => {
-    try {
-
-        const { tableId } = req.params;
-        const { tableNumber, capacity, shape, position, rotation } = req.body;
-
-        const table = await TableModel.findById(tableId)
-
-        if (!table) {
-            return res.status(404).json({ message: "Table not found" });
-        }
-
-        if (table.isDeleted) {
-            return res.status(400).json({ message: "Table is Deleted" });
-        }
-
-        const updatedTable = await TableModel.findOneAndUpdate(
-            { _id: tableId },
-            { $set: { tableNumber, capacity, shape, position, rotation } },
-            { new: true }
-
-        )
-
-        return res.status(200).json({
-            message: "Table has Updated Successfully",
-            updatedTable
-        })
-
-    } catch (error) {
-        return next(error);
-    }
-}

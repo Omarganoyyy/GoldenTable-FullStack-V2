@@ -1,0 +1,211 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.menu-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.menu-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1100;
+    width: 25vw;
+    min-width: 280px;
+    max-width: 360px;
+    height: 100vh;
+    background-color: var(--gt-black);
+    border-right: 2px solid var(--gt-gold-deep);
+    box-shadow: 8px 0 32px rgba(0, 0, 0, 0.45);
+    overflow-y: auto;
+    scrollbar-width: none;
+    transform: translateX(-100%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-page.open {
+    transform: translateX(0);
+}
+
+@media (max-width: 700px) {
+    .menu-page {
+        top: 12vh;
+        width: min(88vw, 360px);
+        height: 88vh;
+    }
+}
+
+.menu-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 16px 16px 24px;
+    color: var(--gt-text);
+}
+
+.menu-top-bar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+}
+
+.menu-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--gt-line);
+    background-color: var(--gt-black-3);
+    color: var(--gt-text-muted);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.menu-close-btn:hover {
+    color: var(--gt-gold);
+    border-color: var(--gt-gold-deep);
+    transform: rotate(90deg);
+}
+
+.menu-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 16px 14px 20px;
+    margin-bottom: 12px;
+    border: 1px solid var(--gt-line);
+    cursor: pointer;
+    border-radius: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.menu-header:hover {
+    background-color: var(--gt-black-3);
+}
+
+.menu-header svg {
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    margin-bottom: 4px;
+    border-radius: 50%;
+    background: var(--gt-gold-gradient);
+    color: var(--gt-on-gold);
+}
+
+.menu-header p:first-of-type {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--gt-champagne);
+    letter-spacing: 0.2px;
+}
+
+.menu-header p:last-of-type {
+    font-size: 0.8rem;
+    color: var(--gt-text-muted);
+    line-height: 1.35;
+}
+
+.menu-list {
+    flex: 1;
+}
+
+.menu-list ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-list li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.menu-list li:hover {
+    background-color: var(--gt-black-3);
+    border-color: var(--gt-line-strong);
+    transform: translateX(3px);
+}
+
+.menu-list li svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: var(--gt-gold);
+    transition: color 0.2s ease;
+}
+
+.menu-list li:hover svg {
+    color: var(--gt-champagne);
+}
+
+.menu-list li div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.menu-list li span {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--gt-text);
+}
+
+.menu-list li p {
+    font-size: 0.76rem;
+    color: var(--gt-text-muted);
+    line-height: 1.3;
+}
+
+.menu-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 14px;
+    /* border-top: 1px solid var(--gt-line); */
+    border-radius: 12px;
+    color: var(--gt-danger);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.menu-footer:hover {
+    background-color: var(--gt-danger-bg);
+}
+
+.menu-footer svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.menu-footer p {
+    font-size: 0.92rem;
+    font-weight: 500;
+}

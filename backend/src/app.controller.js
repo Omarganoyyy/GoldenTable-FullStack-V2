@@ -3,6 +3,7 @@ import connectDB from './DB/DB.connection.js'
 import authController from './modules/auth/auth.controller.js'
 import userController from './modules/user/user.controller.js'
 import restaurantController from './modules/restaurant/restaurant.controller.js'
+import tableController from './modules/table/table.controller.js'
 import cors from "cors"
 //============================================
 import * as dotenv from "dotenv";
@@ -32,6 +33,7 @@ export const bootstrap = async () => {
     app.use("/auth", authController)
     app.use("/user", userController)
     app.use("/restaurant", restaurantController)
+    app.use("/table", tableController)
 
     app.use((req, res) => res.status(404).json({ success: false, error: { code: "NOT_FOUND", message: "The requested resource was not found." } }))
     app.use((error, req, res, next) => {

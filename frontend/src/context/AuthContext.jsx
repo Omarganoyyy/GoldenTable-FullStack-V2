@@ -1,15 +1,19 @@
 
 import { createContext, useContext, useEffect, useState } from 'react';
-import api, { setTokens, clearTokens, refreshSession } from '../api/client';
+import api, {
+    setTokens,
+    clearTokens,
+    refreshSession,
+    REFRESH_KEY
+} from '../api/client';
 
 const AuthContext = createContext(null);
-const REFRESH_KEY = 'gt_refresh';
 
 export function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    // Shared authentication function for login and email verification.
+    // Complete login after receiving credentials.
     const completeLogin = async (credentials) => {
         if (!credentials?.accessToken || !credentials?.refreshToken) {
             throw new Error('Invalid authentication credentials');
@@ -17,10 +21,7 @@ export function AuthProvider({ children }) {
 
         setTokens(credentials);
 
-        localStorage.setItem(
-            REFRESH_KEY,
-            credentials.refreshToken
-        );
+        localStorage.setItem(REFRESH_KEY, credentials.refreshToken);
 
         try {
             const { data } = await api.get('/user/profile');
@@ -29,50 +30,43 @@ export function AuthProvider({ children }) {
 
             return data.user;
         } catch (error) {
-            localStorage.removeItem(REFRESH_KEY);
             clearTokens();
+            localStorage.removeItem(REFRESH_KEY);
             setUser(null);
+
             throw error;
         }
     };
 
+    // Restore authentication after refreshing the browser.
     useEffect(() => {
-        const stored = localStorage.getItem(REFRESH_KEY);
+        const restoreSession = async () => {
+            const storedRefreshToken = localStorage.getItem(REFRESH_KEY);
 
-        if (!stored) {
-            setLoading(false);
-            return;
-        }
+            if (!storedRefreshToken) {
+                setLoading(false);
+                return;
+            }
 
-        (async () => {
             try {
-                const credentials = await refreshSession(stored);
-
-                if (!credentials?.accessToken || !credentials?.refreshToken) {
-                    throw new Error('Invalid authentication credentials');
-                }
-
-                localStorage.setItem(
-                    REFRESH_KEY,
-                    credentials.refreshToken
-                );
+                await refreshSession(storedRefreshToken);
 
                 const { data } = await api.get('/user/profile');
 
                 setUser(data.user);
-
             } catch (error) {
-                localStorage.removeItem(REFRESH_KEY);
                 clearTokens();
+                localStorage.removeItem(REFRESH_KEY);
                 setUser(null);
-
             } finally {
                 setLoading(false);
             }
-        })();
+        };
+
+        restoreSession();
     }, []);
 
-    // Normal login.
+    // Login.
     const login = async (email, password) => {
         const { data } = await api.post('/auth/login', {
             email,
@@ -87,12 +81,12 @@ export function AuthProvider({ children }) {
         try {
             await api.post('/user/logout');
         } catch (error) {
-            // Clear local authentication regardless.
+            // Clear local authentication even if the request fails.
+        } finally {
+            clearTokens();
+            localStorage.removeItem(REFRESH_KEY);
+            setUser(null);
         }
-
-        localStorage.removeItem(REFRESH_KEY);
-        clearTokens();
-        setUser(null);
     };
 
     return (
