@@ -12,5 +12,6 @@ const router = Router();
 router.post("/restaurant/:restaurantId", authentication({ tokenType: tokenTypeEnum.access }), authorization({ accessRoles: endpoint.addTable }), validation(validators.addTable), tableService.addTable);
 router.patch("/:tableId", authentication({ tokenType: tokenTypeEnum.access }), authorization({ accessRoles: endpoint.updateTable }), validation(validators.updateTable), tableService.updateTable);
 router.get("/:restaurantId", validation(validators.getTables), tableService.getTables);
+router.delete("/:tableId", validation(validators.deleteTable), tableService.deleteTable)
 
 export default router;

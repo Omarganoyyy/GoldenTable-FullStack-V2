@@ -420,3 +420,30 @@
     opacity: 0.65;
     cursor: wait;
 }
+
+.save-table-btn {
+    order: 2;
+    color: #a8e6b2;
+    border-color: #3d8b50;
+}
+
+.save-table-btn:hover {
+    border-color: #65c779;
+    background: rgba(70, 180, 95, 0.14);
+}
+
+.delete-table-btn {
+    order: 3;
+    color: #ff9b9b;
+    border-color: #a94444;
+}
+
+.add-table-btn,
+.add-table-form {
+    order: 1;
+}
+
+.delete-table-btn:hover {
+    border-color: #e05b5b;
+    background: rgba(220, 55, 55, 0.14);
+}

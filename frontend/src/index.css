@@ -1,7 +1,3 @@
-/* golden-table-theme.css
-   Golden Table palette: black, soft black, gold, burgundy, champagne.
-   Import ONCE at the top of your app (main.jsx), then use var(--gt-*) everywhere. */
-
 :root {
     /* ---------- blacks (surfaces) ---------- */
     --gt-black: #0d0d0e;

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { addTable, getTables, updateTable } from './table.api';
+import { addTable, deleteTable, getTables, updateTable } from './table.api';
 import { errorMessage } from '../../api/client';
 
 export function useTables(restaurantId) {
@@ -48,5 +48,16 @@ export function useTables(restaurantId) {
         }
     };
 
-    return { tables, setTables, loading, error, createTable, saveTable };
+    const removeTable = async (tableId) => {
+        setError(null);
+        try {
+            await deleteTable(tableId);
+            setTables((current) => current.filter((item) => item._id !== tableId));
+        } catch (err) {
+            setError(errorMessage(err));
+            throw err;
+        }
+    };
+
+    return { tables, setTables, loading, error, createTable, saveTable, removeTable };
 }

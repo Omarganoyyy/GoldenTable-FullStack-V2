@@ -32,3 +32,9 @@ export const getTables = {
         restaurantId: generalFields.id.required(),
     }).required(),
 };
+
+export const deleteTable = {
+    params: Joi.object().keys({
+        tableId: generalFields.id.required(),
+    }).required(),
+};

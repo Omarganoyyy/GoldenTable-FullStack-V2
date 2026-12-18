@@ -11,7 +11,7 @@ export const RestaurantMap = () => {
     const { restaurantId } = useParams();
     const { user } = useAuth();
     const canManage = ['admin', 'restaurant'].includes(user?.role);
-    const { tables, setTables, loading, error, createTable, saveTable } = useTables(restaurantId);
+    const { tables, setTables, loading, error, createTable, saveTable, removeTable } = useTables(restaurantId);
     const [selectedTableId, setSelectedTableId] = useState(null);
 
     const selectedTable = useMemo(
@@ -52,6 +52,10 @@ export const RestaurantMap = () => {
                                 onRotationChange={rotateSelected}
                                 onSave={saveTable}
                                 onAdd={createTable}
+                                onDelete={async (tableId) => {
+                                    await removeTable(tableId);
+                                    setSelectedTableId(null);
+                                }}
                             />
                         </div>
                     </>

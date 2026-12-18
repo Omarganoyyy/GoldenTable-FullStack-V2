@@ -77,5 +77,20 @@ export const getTables = async (req, res, next) => {
     } catch (error) {
         return next(error)
     }
+}
 
+export const deleteTable = async (req,res,next) => {
+    try {
+        const { tableId } = req.params
+
+        const table =await TableModel.findByIdAndDelete(tableId)
+
+        if (!table) {
+            return res.status(404).json({ message: "Table not found" })
+        }
+
+        return res.status(200).json({ message: "Done" })
+    } catch (error) {
+        return next(error)
+    }
 }

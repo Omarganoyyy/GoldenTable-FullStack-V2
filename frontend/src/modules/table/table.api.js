@@ -21,3 +21,8 @@ export const updateTable = async (tableId, table) => {
     const { data } = await api.patch(`/table/${tableId}`, payload);
     return data.updatedTable;
 };
+
+export const deleteTable = async (tableId) => {
+    const { data } = await api.delete(`/table/${tableId}`);
+    return data;
+};

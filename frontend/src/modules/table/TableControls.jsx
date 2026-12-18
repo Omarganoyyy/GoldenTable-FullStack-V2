@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 const EMPTY_TABLE = { tableNumber: '', capacity: 2, shape: 'circle', position: { x: 100, y: 100 }, rotation: 0 };
 
-export function TableControls({ selectedTable, canManage, onPositionChange, onRotationChange, onSave, onAdd }) {
+export function TableControls({ selectedTable, canManage, onPositionChange, onRotationChange, onSave, onAdd, onDelete }) {
     const [adding, setAdding] = useState(false);
     const [newTable, setNewTable] = useState(EMPTY_TABLE);
     const [saving, setSaving] = useState(false);
@@ -11,6 +11,12 @@ export function TableControls({ selectedTable, canManage, onPositionChange, onRo
         if (!selectedTable) return;
         setSaving(true);
         try { await onSave(selectedTable); } catch { /* The request error is shown by the page. */ } finally { setSaving(false); }
+    };
+
+    const remove = async () => {
+        if (!selectedTable || !window.confirm(`Delete table ${selectedTable.tableNumber}?`)) return;
+        setSaving(true);
+        try { await onDelete(selectedTable._id); } catch { /* The request error is shown by the page. */ } finally { setSaving(false); }
     };
 
     const add = async (event) => {
@@ -44,7 +50,7 @@ export function TableControls({ selectedTable, canManage, onPositionChange, onRo
                     <input type="checkbox" checked={(selectedTable.rotation ?? 0) === 90} onChange={onRotationChange} />
                     <span>Rotate</span>
                 </label>
-                <button type="button" className="close-controls-btn" disabled={saving} onClick={save}>{saving ? 'Saving…' : 'Save changes'}</button>
+                <button type="button" className="close-controls-btn save-table-btn" disabled={saving} onClick={save}>{saving ? 'Saving…' : 'Save changes'}</button>
             </> : <div className="no-table-selected">Select a table to edit, or add a table.</div>}
 
             {adding ? (
@@ -63,7 +69,8 @@ export function TableControls({ selectedTable, canManage, onPositionChange, onRo
                     <button type="submit" className="close-controls-btn" disabled={saving}>{saving ? 'Adding…' : 'Create table'}</button>
                     <button type="button" className="close-controls-btn" onClick={() => setAdding(false)}>Cancel</button>
                 </form>
-            ) : <button type="button" className="close-controls-btn" onClick={() => setAdding(true)}>Add table</button>}
+            ) : <button type="button" className="close-controls-btn add-table-btn" onClick={() => setAdding(true)}>Add table</button>}
+            {selectedTable && <button type="button" className="close-controls-btn delete-table-btn" disabled={saving} onClick={remove}>Delete table</button>}
         </aside>
     );
 }
