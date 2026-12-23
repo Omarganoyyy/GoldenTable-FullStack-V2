@@ -9,7 +9,7 @@ import { authentication } from "../../middleware/authentication.middleware.js";
 
 const router = Router();
 
-router.get("/", authentication({ tokenType: tokenTypeEnum.access }), restaurantService.restaurants);
+router.get("/", restaurantService.restaurants);
 
 router.get("/featured", authentication({ tokenType: tokenTypeEnum.access }), restaurantService.featuredRestaurants);
 
@@ -41,5 +41,8 @@ router.delete("/:restaurantId/permanent", authentication({ tokenType: tokenTypeE
 
 router.get("/:slug/time-slot", authentication({ tokenType: tokenTypeEnum.access }),
     validation(validators.getTimeSlots), restaurantService.getTimeSlots)
+
+router.patch("/featured/:restaurantId", authentication({ tokenType: tokenTypeEnum.access }), authorization({ accessRoles: endpoint.updateFeatured }), restaurantService.updateFeatured);
+
 
 export default router;

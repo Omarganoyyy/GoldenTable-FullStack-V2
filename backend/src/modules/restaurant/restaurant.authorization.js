@@ -7,4 +7,5 @@ export const endpoint = {
     restoreRestaurant: [roleEnum.admin],
     softDeleteRestaurant: [roleEnum.admin],
     hardDeleteRestaurant: [roleEnum.admin],
+    updateFeatured :[roleEnum.admin,roleEnum.restaurant]
 }

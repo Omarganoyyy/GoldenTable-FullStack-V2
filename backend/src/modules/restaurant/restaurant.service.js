@@ -1,11 +1,8 @@
 import { RestaurantModel } from "../../DB/schema/restaurant.schema.js";
-import dayjs, { DATE_FORMAT, ZONE } from "../../utils/timeSlots/dayjs.js";
-import { toClosingHour, toHour, toLabel } from "../../utils/timeSlots/hours.js";
-import { getTodayCairo } from "../../utils/timeSlots/restaurant.timeSlot.js";
-
+import { buildSlots, todayCairo, to24h } from "../../utils/timeSlots/restaurant.timeSlot.js";
 
 const escapeRegex = (value) =>
-    value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const generateSlug = (name) =>
     name
@@ -79,9 +76,7 @@ export const restaurants = async (req, res, next) => {
         if (rating !== undefined) {
             const minimumRating = Number(rating);
 
-            if (!Number.isFinite(minimumRating) ||
-                minimumRating < 0 ||
-                minimumRating > 5) {
+            if (!Number.isFinite(minimumRating) || minimumRating < 0 || minimumRating > 5) {
                 return res.status(400).json({
                     message: "Invalid rating"
                 });
@@ -122,6 +117,31 @@ export const restaurants = async (req, res, next) => {
             }
         });
 
+    } catch (error) {
+        return next(error);
+    }
+};
+
+export const updateFeatured = async (req, res, next) => {
+    try {
+        const { restaurantId } = req.params;
+
+        const restaurant = await RestaurantModel.findById(restaurantId);
+
+        if (!restaurant) {
+            return res.status(404).json({ message: "Restaurant not found" });
+        }
+
+        const updatedRestaurant = await RestaurantModel.findByIdAndUpdate(
+            restaurantId,
+            { featured: !restaurant.featured },
+            { new: true }
+        );
+
+        return res.status(200).json({
+            message: "Featured status updated",
+            restaurant: updatedRestaurant,
+        });
     } catch (error) {
         return next(error);
     }
@@ -173,12 +193,18 @@ export const addRestaurant = async (req, res, next) => {
     try {
         const { name, description, location, vibe, openingTime, closingTime } = req.body;
 
-        if (
-            typeof name !== "string" ||
-            !name.trim()
-        ) {
+        if (typeof name !== "string" || !name.trim()) {
             return res.status(400).json({
                 message: "Restaurant name is required"
+            });
+        }
+
+        const open24 = to24h(openingTime);
+        const close24 = to24h(closingTime);
+
+        if (!open24 || !close24) {
+            return res.status(400).json({
+                message: "openingTime and closingTime must be HH:mm or hh:mm AM/PM"
             });
         }
 
@@ -205,8 +231,8 @@ export const addRestaurant = async (req, res, next) => {
             location,
             vibe,
             slug,
-            openingTime,
-            closingTime
+            openingTime: open24,
+            closingTime: close24
         });
 
         return res.status(201).json({
@@ -277,11 +303,23 @@ export const updateRestaurant = async (req, res, next) => {
         }
 
         if (openingTime !== undefined) {
-            updateData.openingTime = openingTime;
+            const open24 = to24h(openingTime);
+            if (!open24) {
+                return res.status(400).json({
+                    message: "openingTime must be HH:mm or hh:mm AM/PM"
+                });
+            }
+            updateData.openingTime = open24;
         }
 
         if (closingTime !== undefined) {
-            updateData.closingTime = closingTime;
+            const close24 = to24h(closingTime);
+            if (!close24) {
+                return res.status(400).json({
+                    message: "closingTime must be HH:mm or hh:mm AM/PM"
+                });
+            }
+            updateData.closingTime = close24;
         }
 
         const updatedRestaurant = await RestaurantModel.findByIdAndUpdate(
@@ -417,43 +455,37 @@ export const getTimeSlots = async (req, res, next) => {
             return res.status(404).json({ message: "Restaurant not found" });
         }
 
-        const today = getTodayCairo();
+        const today = todayCairo();
         const date = req.query.date || today;
 
-        if (dayjs(date, DATE_FORMAT).isBefore(dayjs(today, DATE_FORMAT), "day")) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+            return res.status(400).json({ message: "Date must be YYYY-MM-DD" });
+        }
+
+        if (date < today) {
             return res.status(400).json({ message: "Date cannot be in the past" });
         }
 
-        const open = toHour(restaurant.openingTime);
-        const close = toClosingHour(restaurant.closingTime);
+        const openingTime = to24h(restaurant.openingTime);
+        const closingTime = to24h(restaurant.closingTime);
 
-        let hours = [];
-        for (let h = open; h < close; h++) {
-            hours.push(h);
+        if (!openingTime || !closingTime) {
+            return res.status(500).json({ message: "Restaurant opening hours are invalid" });
         }
 
-        if (date === today) {
-            const currentHour = dayjs().tz(ZONE).hour();
-            hours = hours.filter((h) => h > currentHour);
-        }
-
-        const slots = hours.map((h) => ({
-            startTime: toLabel(h),
-            endTime: toLabel(h + 1),
-        }));
+        const slots = buildSlots({ openingTime, closingTime, date });
 
         if (slots.length === 0) {
             return res.status(200).json({
-                date,
-                slots,
+                date: date,
+                slots: [],
                 message: date === today
                     ? "No more time slots available today, please choose another date"
                     : "No time slots available for this date"
             });
         }
 
-        return res.status(200).json({ date, slots });
-
+        return res.status(200).json({ date: date, slots: slots });
     } catch (error) {
         return next(error);
     }

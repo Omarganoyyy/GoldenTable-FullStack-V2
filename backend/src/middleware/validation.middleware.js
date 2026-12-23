@@ -37,7 +37,7 @@ export const generalFields = {
         "string.max": "Restaurant name must be at most 20 characters long",
         "string.required": "Restaurant name is required"
     }),
-    description: joi.string().min(10).max(100).allow("").messages({
+    description: joi.string().min(10).max(150).allow("").messages({
         "string.min": "Description must be at least 10 characters long",
         "string.max": "Description must be at most 100 characters long"
     }),

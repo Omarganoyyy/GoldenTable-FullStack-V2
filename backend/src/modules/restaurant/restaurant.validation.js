@@ -1,12 +1,24 @@
 import Joi from "joi";
 import { generalFields } from "../../middleware/validation.middleware.js";
-import { toClosingHour, toHour } from "../../utils/timeSlots/hours.js";
+import { to24h, toMinutes } from "../../utils/timeSlots/restaurant.timeSlot.js";
 
+// Closing earlier than opening is allowed: it means the restaurant closes after midnight.
 const closingAfterOpening = (value, helpers) => {
-    if (value.openingTime && value.closingTime &&
-        toClosingHour(value.closingTime) <= toHour(value.openingTime)) {
-        return helpers.message("Closing time must be after opening time");
+    if (value.openingTime === undefined || value.closingTime === undefined) {
+        return value;
     }
+
+    const open = toMinutes(to24h(value.openingTime));
+    const close = toMinutes(to24h(value.closingTime));
+
+    if (!Number.isFinite(open) || !Number.isFinite(close)) {
+        return value;
+    }
+
+    if (open === close) {
+        return helpers.message("Opening and closing time cannot be the same");
+    }
+
     return value;
 };
 
@@ -16,8 +28,8 @@ export const addRestaurant = {
         description: generalFields.description,
         location: generalFields.location.required(),
         vibe: generalFields.vibe,
-        openingTime: generalFields.time,
-        closingTime: generalFields.time,
+        openingTime: generalFields.time.required(),
+        closingTime: generalFields.time.required(),
     }).custom(closingAfterOpening).required().options({ allowUnknown: false }),
 }
 
@@ -26,13 +38,19 @@ export const updateRestaurant = {
         restaurantId: generalFields.id.required(),
     }).required(),
     body: Joi.object().keys({
-        name: generalFields.restaurantName.required(),
+        name: generalFields.restaurantName,
         description: generalFields.description,
-        location: generalFields.location.required(),
+        location: generalFields.location,
         vibe: generalFields.vibe,
         openingTime: generalFields.time,
         closingTime: generalFields.time,
     }).custom(closingAfterOpening).required().options({ allowUnknown: false }),
+}
+
+export const updateFeatured = {
+    params: Joi.object().keys({
+        restaurantId: generalFields.id.required(),
+    }).required(),
 }
 
 export const restoreRestaurant = {
@@ -65,5 +83,5 @@ export const getTimeSlots = {
     }).required(),
     query: Joi.object().keys({
         date: generalFields.date,
-    }).required(),
+    }).options({ allowUnknown: false }),
 }
