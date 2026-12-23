@@ -6,6 +6,7 @@ const router = Router()
 
 router.get("/:restaurantId/slots", authentication({ tokenType: tokenTypeEnum.access }), reservationService.availableTimeSlots)
 router.get("/:restaurantId/available-tables", authentication({ tokenType: tokenTypeEnum.access }), reservationService.availableTables)
+router.post("/reserve", authentication({ tokenType: tokenTypeEnum.access }), reservationService.reserve)
 
 export default router
 

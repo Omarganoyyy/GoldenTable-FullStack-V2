@@ -23,10 +23,6 @@ router.patch("/:restaurantId", authentication({ tokenType: tokenTypeEnum.access 
     authorization({ accessRoles: endpoint.updateRestaurant }),
     validation(validators.updateRestaurant), restaurantService.updateRestaurant);
 
-router.get("/deleted", authentication({ tokenType: tokenTypeEnum.access }),
-    authorization({ accessRoles: endpoint.deletedRestaurants }),
-    restaurantService.deletedRestaurants);
-
 router.patch("/:restaurantId/restore", authentication({ tokenType: tokenTypeEnum.access }),
     authorization({ accessRoles: endpoint.restoreRestaurant }),
     validation(validators.restoreRestaurant), restaurantService.restoreRestaurant);
@@ -44,5 +40,8 @@ router.get("/:slug/time-slot", authentication({ tokenType: tokenTypeEnum.access 
 
 router.patch("/featured/:restaurantId", authentication({ tokenType: tokenTypeEnum.access }), authorization({ accessRoles: endpoint.updateFeatured }), restaurantService.updateFeatured);
 
+router.get("/deleted", authentication({ tokenType: tokenTypeEnum.access }),
+    authorization({ accessRoles: endpoint.deletedRestaurants }),
+    restaurantService.deletedRestaurants);
 
 export default router;
