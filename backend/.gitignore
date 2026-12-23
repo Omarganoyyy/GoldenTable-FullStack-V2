@@ -17,6 +17,7 @@ config
 .env
 .env.*
 !.env.example
+backend/config/.env.dev
 
 
 .vscode/*
